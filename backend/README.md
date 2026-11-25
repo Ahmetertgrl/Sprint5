@@ -1,13 +1,13 @@
-# Kampüs Etkinlikleri - Backend (Sprint 8: Kalıcı Veri - MongoDB & Mongoose)
+# Kampüs Etkinlikleri - Backend (Sprint 9: Tam CRUD - PATCH, DELETE ve Sorgular)
 
-Express ve Mongoose ile geliştirilmiş, MongoDB veritabanı destekli REST API sunucusu.
+Express, Mongoose ve MongoDB Atlas ile geliştirilmiş tam teşekküllü REST API sunucusu.
 
 ## Çalıştırma Komutları
 
 Geliştirme ortamında çalıştırmak için:
 ```bash
 npm install
-npm run seed   # Veritabanını 6 örnek etkinlik ile sıfırlayıp doldurur
+npm run seed   # Veritabanını 6 örnek etkinlik (2'si geçmiş tarihli) ile sıfırlayıp doldurur
 npm run dev    # Sunucuyu izleme modunda başlatır
 ```
 
@@ -30,35 +30,29 @@ PORT=3000
 MONGODB_URI=mongodb://127.0.0.1:27017/kampus
 ```
 
-> **Önemli:** Gerçek MongoDB bağlantı adresi ve kullanıcı bilgileri asla versiyon kontrol sistemine (git) commit edilmez. Yalnızca yerel `.env` dosyasında saklanır.
+> **Güvenlik Uyarısı:** Gerçek MongoDB Atlas bağlantı adresi ve kullanıcı bilgileri asla git deposuna commit edilmez. Yalnızca yerel `.env` dosyasında saklanır.
 
-## Veri Modeli (Event Schema)
-
-Mongoose Schema alanları ve kısıtları:
-- `title`: String, zorunlu (`required`), baş/son boşlukları silinir (`trim`), min 3, max 100 karakter.
-- `category`: String, zorunlu (`required`), enum: `["Seminer", "Atölye", "Söyleşi", "Yarışma"]`.
-- `capacity`: Number, min 0, varsayılan 0.
-- `date`: String, zorunlu (`required`).
-- `time`: String, varsayılan `""`.
-- `location`: String, `trim`, varsayılan `""`.
-- `description`: String, `trim`, max 500 karakter, varsayılan `""`.
-- `timestamps`: `true` (`createdAt` ve `updatedAt` otomatik üretilir).
+## Tarih Biçimi (GG-AA-YYYY)
+- API üzerinden gönderilen ve alınan tüm tarihler `"GG-AA-YYYY"` (örn: `"15-10-2026"`) biçimindedir.
+- Veritabanında gerçek Mongoose `Date` tipi olarak saklanır; kronolojik sıralama ve `$gte` sorguları doğru çalışır.
 
 ## REST Sözleşmesi
 
 | Method | Endpoint | Amaç | Başarılı | Hata | Durum |
 |---|---|---|---|---|---|
-| GET | `/health` | Sunucu sağlık kontrolü (`student: "2416501029"`) | 200 | — | Tamamlandı |
-| GET | `/events` | Etkinlik listesi (İsteğe bağlı `?category=` filtresi, tarihe göre sıralı) | 200 | 500 | Tamamlandı |
-| GET | `/events/:id` | Belirli bir etkinliğin detayı (Geçersiz veya bulunamayan id: 404) | 200 | 404, 500 | Tamamlandı |
-| POST | `/events` | Yeni etkinlik oluşturma (Schema doğrulama hatası: 400) | 201 | 400, 500 | Tamamlandı |
-| PATCH | `/events/:id` | Etkinliği güncelle | 200 | 400, 404 | Sprint 9 |
-| DELETE | `/events/:id` | Etkinliği sil | 204 | 404 | Sprint 9 |
+| GET | `/health` | Sunucu sağlık kontrolü (`student: "2416501029"`) | 200 | — | çalışıyor |
+| GET | `/events?search=&category=` | Etkinlik listesi, başlıkta arama (`?search=`) ve kategori filtresi (`?category=`) | 200 | — | çalışıyor |
+| GET | `/events/upcoming` | Bugünden itibaren yaklaşan etkinlikler (tarihe göre sıralı) | 200 | — | çalışıyor |
+| GET | `/events/:id` | Belirli bir etkinliğin detayı (Geçersiz veya bulunamayan id: 404) | 200 | 404 | çalışıyor |
+| POST | `/events` | Yeni etkinlik oluşturma (Schema doğrulama veya geçersiz tarih: 400) | 201 | 400 | çalışıyor |
+| PATCH | `/events/:id` | Etkinliği kısmi güncelleme (`_id` vb. korunan alanlar veya kural ihlali: 400, bulunamazsa: 404) | 200 | 400, 404 | çalışıyor |
+| DELETE | `/events/:id` | Etkinliği silme (Bulunamazsa: 404) | 204 | 404 | çalışıyor |
 
 ### Durum Kodları (Status Codes)
 - **200 OK:** İstek başarılı tamamlandı.
 - **201 Created:** Yeni kayıt oluşturuldu.
-- **400 Bad Request:** Mongoose doğrulama hatası (`ValidationError` - zorunlu alanlar veya kısıtlar sağlanmadı).
+- **204 No Content:** Kayıt silindi (yanıt gövdesi boştur).
+- **400 Bad Request:** Doğrulama hatası (`ValidationError`, `CastError`, korunan alan değiştirme, boş gövde, geçersiz tarih).
 - **404 Not Found:** Geçersiz/bulunamayan id veya eşleşmeyen rota (`Route not found` / `Event not found`).
 - **500 Internal Server Error:** Sunucu içi hata (`Server error`).
 
@@ -71,14 +65,14 @@ Mongoose Schema alanları ve kısıtları:
 }
 ```
 
-## Postman İstek Koleksiyonu
-Postman koleksiyonu `backend/requests/kampus-api.json` dosyası içerisindedir:
-1. `1 Health` (GET /health) -> 200 OK
-2. `2 Etkinlik listesi` (GET /events) -> 200 OK
-3. `3 Tek etkinlik` (GET /events/:id) -> 200 OK
-4. `4 Olmayan etkinlik (404)` (GET /events/111111) -> 404 Not Found
-5. `5 Etkinlik oluştur (201)` (POST /events) -> 201 Created
-6. `6 Eksik veri (400)` (POST /events) -> 400 Bad Request
+## Postman & Newman ile Otomatik Test
+Test koleksiyonu `backend/requests/kampus-api.json` dosyası içerisindedir (18 istek, 45 test).
+
+Backend açıkken terminalde testleri koşmak için:
+```bash
+newman run https://webdersi.vercel.app/test.json
+```
+Sonuçlar `backend/requests/run-results.json` dosyasında saklanır.
 
 ## Öğrenci Bilgileri
 - **Öğrenci No:** 2416501029

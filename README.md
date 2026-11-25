@@ -1,4 +1,4 @@
-# Kampüs Etkinlikleri - Sprint 8 (Fullstack: Frontend & Backend)
+# Kampüs Etkinlikleri - Sprint 9 (Fullstack: Frontend & Backend)
 
 ## Proje Yapısı
 - **`frontend/`**: React + Vite + TypeScript ile geliştirilmiş kullanıcı arayüzü.
@@ -13,7 +13,7 @@
 ```bash
 cd backend
 npm install
-npm run seed   # Veritabanını 6 örnek etkinlik ile sıfırlayıp doldurur
+npm run seed   # Veritabanını 6 örnek etkinlik (2'si geçmiş tarihli) ile sıfırlayıp doldurur
 npm run dev    # Sunucuyu izleme modunda başlatır
 ```
 Sunucu `http://localhost:3000` adresinde dinlemeye başlar.
@@ -27,14 +27,20 @@ npm run dev
 
 ---
 
-## Backend REST API Özeti (Sprint 8: MongoDB & Mongoose)
+## Backend REST API Özeti (Sprint 9: Tam CRUD)
 - `GET /health` ➔ Sağlık kontrolü (Öğrenci No: `2416501029`)
-- `GET /events` ➔ MongoDB'deki etkinlik listesi (tarihe göre sıralı, `?category=` destekli)
-- `GET /events/:id` ➔ Tekil etkinlik detayı (Geçersiz veya bulunamayan id için 404 Not Found)
-- `POST /events` ➔ Yeni etkinlik kaydı (Schema doğrulaması ile tam kayıtta 201 Created, eksik veride 400 Bad Request)
-- `npm run seed` ➔ Veritabanını sıfırlayıp 6 benzersiz örnek etkinlik ekler
+- `GET /events?search=&category=` ➔ Etkinlik listesi, arama ve filtreleme
+- `GET /events/upcoming` ➔ Yaklaşan etkinlikler (tarihe göre sıralı)
+- `GET /events/:id` ➔ Tekil etkinlik detayı (404)
+- `POST /events` ➔ Yeni etkinlik kaydı (201 / 400)
+- `PATCH /events/:id` ➔ Kısmi güncelleme (200 / 400, 404)
+- `DELETE /events/:id` ➔ Etkinlik silme (204 / 404)
+- `npm run seed` ➔ 6 etkinlik ekler (GG-AA-YYYY tarih formatında)
 
-Postman istek koleksiyonu: `backend/requests/kampus-api.json`
+Masada Kontrol:
+```bash
+newman run https://webdersi.vercel.app/test.json
+```
 
 ---
 

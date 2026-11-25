@@ -1,154 +1,724 @@
 {
-  "info": {
-    "_postman_id": "c1f7a2d8-63a1-42e8-b9a5-87d2ef123456",
-    "name": "KampÃ¼s API",
-    "description": "KampÃ¼s Etkinlikleri REST API - Sprint 8 (MongoDB & Mongoose)",
-    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
-  },
-  "item": [
-    {
-      "name": "1 Health",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "http://localhost:3000/health",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "3000",
-          "path": [
-            "health"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "2 Etkinlik listesi",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "http://localhost:3000/events",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "3000",
-          "path": [
-            "events"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "3 Tek etkinlik",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "http://localhost:3000/events/6af57fce53e93a0dbc80ecdd",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "3000",
-          "path": [
-            "events",
-            "6af57fce53e93a0dbc80ecdd"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "4 Olmayan etkinlik (404)",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "http://localhost:3000/events/111111",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "3000",
-          "path": [
-            "events",
-            "111111"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "5 Etkinlik oluÅŸtur (201)",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"title\": \"Git AtÃ¶lyesi\",\n  \"category\": \"AtÃ¶lye\",\n  \"date\": \"2026-12-01\",\n  \"capacity\": 30,\n  \"time\": \"14:00\",\n  \"location\": \"Bilgisayar LaboratuvarÄ± 1\",\n  \"description\": \"Git ve GitHub ile ilk adÄ±mlar.\"\n}",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
-        },
-        "url": {
-          "raw": "http://localhost:3000/events",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "3000",
-          "path": [
-            "events"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "6 Eksik veri (400)",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"title\": \"Sadece BaÅŸlÄ±k\"\n}",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
-        },
-        "url": {
-          "raw": "http://localhost:3000/events",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "3000",
-          "path": [
-            "events"
-          ]
-        }
-      },
-      "response": []
-    }
-  ]
+    "info":  {
+                 "name":  "Kampüs API · Sprint 9",
+                 "schema":  "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+                 "description":  "Sprint 9 testleri. Çalýþtýrmadan önce: npm run seed, npm run dev. Sonra collection\u0027a sað týk \u003e Run collection \u003e Run."
+             },
+    "item":  [
+                 {
+                     "name":  "01 Health",
+                     "request":  {
+                                     "method":  "GET",
+                                     "header":  [
+
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/health",
+                                                 "host":  [
+                                                              "{{baseUrl}}"
+                                                          ],
+                                                 "path":  [
+                                                              "health"
+                                                          ]
+                                             }
+                                 },
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\"status 200\", () =\u003e pm.response.to.have.status(200));",
+                                                                   "const b = pm.response.json();",
+                                                                   "pm.test(\"status ok\", () =\u003e pm.expect(b.status).to.eql(\"ok\"));",
+                                                                   "pm.test(\"student dolu\", () =\u003e pm.expect(String(b.student || \"\")).to.match(/\\d{6,}/));"
+                                                               ]
+                                                  }
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "02 Etkinlik listesi",
+                     "request":  {
+                                     "method":  "GET",
+                                     "header":  [
+
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/events",
+                                                 "host":  [
+                                                              "{{baseUrl}}"
+                                                          ],
+                                                 "path":  [
+                                                              "events"
+                                                          ]
+                                             }
+                                 },
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\"status 200\", () =\u003e pm.response.to.have.status(200));",
+                                                                   "const tarihOk = (d) =\u003e /^\\d{2}-\\d{2}-\\d{4}$/.test(d);",
+                                                                   "const list = pm.response.json();",
+                                                                   "pm.test(\"en az 6 kayýt\", () =\u003e pm.expect(list.length).to.be.at.least(6));",
+                                                                   "pm.test(\"tarihler GG-AA-YYYY\", () =\u003e list.forEach((e) =\u003e pm.expect(tarihOk(e.date), e.date).to.be.true));",
+                                                                   "pm.test(\"_id ve createdAt var\", () =\u003e pm.expect(list[0]).to.have.property(\"_id\") \u0026\u0026 pm.expect(list[0]).to.have.property(\"createdAt\"));",
+                                                                   "pm.collectionVariables.set(\"eventId\", list[0]._id);",
+                                                                   "pm.collectionVariables.set(\"toplam\", list.length);"
+                                                               ]
+                                                  }
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "03 Tek etkinlik",
+                     "request":  {
+                                     "method":  "GET",
+                                     "header":  [
+
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/events/{{eventId}}",
+                                                 "host":  [
+                                                              "{{baseUrl}}"
+                                                          ],
+                                                 "path":  [
+                                                              "events",
+                                                              "{{eventId}}"
+                                                          ]
+                                             }
+                                 },
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\"status 200\", () =\u003e pm.response.to.have.status(200));",
+                                                                   "pm.test(\"doðru kayýt\", () =\u003e pm.expect(pm.response.json()._id).to.eql(pm.collectionVariables.get(\"eventId\")));"
+                                                               ]
+                                                  }
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "04 Olmayan etkinlik (404)",
+                     "request":  {
+                                     "method":  "GET",
+                                     "header":  [
+
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/events/yok",
+                                                 "host":  [
+                                                              "{{baseUrl}}"
+                                                          ],
+                                                 "path":  [
+                                                              "events",
+                                                              "yok"
+                                                          ]
+                                             }
+                                 },
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\"status 404\", () =\u003e pm.response.to.have.status(404));",
+                                                                   "pm.test(\"hata mesajý var\", () =\u003e pm.expect(pm.response.json().error.message).to.be.a(\"string\"));"
+                                                               ]
+                                                  }
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "05 Etkinlik oluþtur (201)",
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/events",
+                                                 "host":  [
+                                                              "{{baseUrl}}"
+                                                          ],
+                                                 "path":  [
+                                                              "events"
+                                                          ]
+                                             },
+                                     "body":  {
+                                                  "mode":  "raw",
+                                                  "raw":  "{\n  \"title\": \"Runner Test Etkinliði\",\n  \"category\": \"Atölye\",\n  \"date\": \"20-12-2026\",\n  \"capacity\": 30,\n  \"time\": \"14:00\",\n  \"location\": \"Test Salonu\",\n  \"description\": \"Collection Runner ile eklendi.\"\n}",
+                                                  "options":  {
+                                                                  "raw":  {
+                                                                              "language":  "json"
+                                                                          }
+                                                              }
+                                              }
+                                 },
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\"status 201\", () =\u003e pm.response.to.have.status(201));",
+                                                                   "const e = pm.response.json();",
+                                                                   "pm.test(\"_id döndü\", () =\u003e pm.expect(e._id).to.be.a(\"string\"));",
+                                                                   "pm.test(\"tarih 20-12-2026\", () =\u003e pm.expect(e.date).to.eql(\"20-12-2026\"));",
+                                                                   "pm.collectionVariables.set(\"newId\", e._id);"
+                                                               ]
+                                                  }
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "06 Eksik veri (400)",
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/events",
+                                                 "host":  [
+                                                              "{{baseUrl}}"
+                                                          ],
+                                                 "path":  [
+                                                              "events"
+                                                          ]
+                                             },
+                                     "body":  {
+                                                  "mode":  "raw",
+                                                  "raw":  "{\n  \"title\": \"Sadece baþlýk\"\n}",
+                                                  "options":  {
+                                                                  "raw":  {
+                                                                              "language":  "json"
+                                                                          }
+                                                              }
+                                              }
+                                 },
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\"status 400\", () =\u003e pm.response.to.have.status(400));",
+                                                                   "pm.test(\"hata mesajý var\", () =\u003e pm.expect(pm.response.json().error.message).to.be.a(\"string\"));"
+                                                               ]
+                                                  }
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "07 Yanlýþ tarih biçimi (400)",
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/events",
+                                                 "host":  [
+                                                              "{{baseUrl}}"
+                                                          ],
+                                                 "path":  [
+                                                              "events"
+                                                          ]
+                                             },
+                                     "body":  {
+                                                  "mode":  "raw",
+                                                  "raw":  "{\n  \"title\": \"Git Atölyesi\",\n  \"category\": \"Atölye\",\n  \"date\": \"2026-12-20\"\n}",
+                                                  "options":  {
+                                                                  "raw":  {
+                                                                              "language":  "json"
+                                                                          }
+                                                              }
+                                              }
+                                 },
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\"status 400\", () =\u003e pm.response.to.have.status(400));",
+                                                                   "pm.test(\"hata mesajý var\", () =\u003e pm.expect(pm.response.json().error.message).to.be.a(\"string\"));"
+                                                               ]
+                                                  }
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "08 Güncelle (200)",
+                     "request":  {
+                                     "method":  "PATCH",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/events/{{newId}}",
+                                                 "host":  [
+                                                              "{{baseUrl}}"
+                                                          ],
+                                                 "path":  [
+                                                              "events",
+                                                              "{{newId}}"
+                                                          ]
+                                             },
+                                     "body":  {
+                                                  "mode":  "raw",
+                                                  "raw":  "{\n  \"capacity\": 55\n}",
+                                                  "options":  {
+                                                                  "raw":  {
+                                                                              "language":  "json"
+                                                                          }
+                                                              }
+                                              }
+                                 },
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\"status 200\", () =\u003e pm.response.to.have.status(200));",
+                                                                   "const e = pm.response.json();",
+                                                                   "pm.test(\"capacity 55\", () =\u003e pm.expect(e.capacity).to.eql(55));",
+                                                                   "pm.test(\"diðer alanlar deðiþmedi\", () =\u003e pm.expect(e.title).to.eql(\"Runner Test Etkinliði\"));"
+                                                               ]
+                                                  }
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "09 Tarih güncelle (200)",
+                     "request":  {
+                                     "method":  "PATCH",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/events/{{newId}}",
+                                                 "host":  [
+                                                              "{{baseUrl}}"
+                                                          ],
+                                                 "path":  [
+                                                              "events",
+                                                              "{{newId}}"
+                                                          ]
+                                             },
+                                     "body":  {
+                                                  "mode":  "raw",
+                                                  "raw":  "{\n  \"date\": \"25-12-2026\"\n}",
+                                                  "options":  {
+                                                                  "raw":  {
+                                                                              "language":  "json"
+                                                                          }
+                                                              }
+                                              }
+                                 },
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\"status 200\", () =\u003e pm.response.to.have.status(200));",
+                                                                   "pm.test(\"tarih 25-12-2026\", () =\u003e pm.expect(pm.response.json().date).to.eql(\"25-12-2026\"));"
+                                                               ]
+                                                  }
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "10 Boþ body (400)",
+                     "request":  {
+                                     "method":  "PATCH",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/events/{{newId}}",
+                                                 "host":  [
+                                                              "{{baseUrl}}"
+                                                          ],
+                                                 "path":  [
+                                                              "events",
+                                                              "{{newId}}"
+                                                          ]
+                                             },
+                                     "body":  {
+                                                  "mode":  "raw",
+                                                  "raw":  "{}",
+                                                  "options":  {
+                                                                  "raw":  {
+                                                                              "language":  "json"
+                                                                          }
+                                                              }
+                                              }
+                                 },
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\"status 400\", () =\u003e pm.response.to.have.status(400));",
+                                                                   "pm.test(\"hata mesajý var\", () =\u003e pm.expect(pm.response.json().error.message).to.be.a(\"string\"));"
+                                                               ]
+                                                  }
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "11 Geçersiz kategori (400)",
+                     "request":  {
+                                     "method":  "PATCH",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/events/{{newId}}",
+                                                 "host":  [
+                                                              "{{baseUrl}}"
+                                                          ],
+                                                 "path":  [
+                                                              "events",
+                                                              "{{newId}}"
+                                                          ]
+                                             },
+                                     "body":  {
+                                                  "mode":  "raw",
+                                                  "raw":  "{\n  \"category\": \"Parti\"\n}",
+                                                  "options":  {
+                                                                  "raw":  {
+                                                                              "language":  "json"
+                                                                          }
+                                                              }
+                                              }
+                                 },
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\"status 400\", () =\u003e pm.response.to.have.status(400));",
+                                                                   "pm.test(\"hata mesajý var\", () =\u003e pm.expect(pm.response.json().error.message).to.be.a(\"string\"));"
+                                                               ]
+                                                  }
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "12 _id deðiþtirme (400)",
+                     "request":  {
+                                     "method":  "PATCH",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/events/{{newId}}",
+                                                 "host":  [
+                                                              "{{baseUrl}}"
+                                                          ],
+                                                 "path":  [
+                                                              "events",
+                                                              "{{newId}}"
+                                                          ]
+                                             },
+                                     "body":  {
+                                                  "mode":  "raw",
+                                                  "raw":  "{\n  \"_id\": \"abc\"\n}",
+                                                  "options":  {
+                                                                  "raw":  {
+                                                                              "language":  "json"
+                                                                          }
+                                                              }
+                                              }
+                                 },
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\"status 400\", () =\u003e pm.response.to.have.status(400));",
+                                                                   "pm.test(\"hata mesajý var\", () =\u003e pm.expect(pm.response.json().error.message).to.be.a(\"string\"));"
+                                                               ]
+                                                  }
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "13 Olmayan id güncelle (404)",
+                     "request":  {
+                                     "method":  "PATCH",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/events/yok",
+                                                 "host":  [
+                                                              "{{baseUrl}}"
+                                                          ],
+                                                 "path":  [
+                                                              "events",
+                                                              "yok"
+                                                          ]
+                                             },
+                                     "body":  {
+                                                  "mode":  "raw",
+                                                  "raw":  "{\n  \"capacity\": 1\n}",
+                                                  "options":  {
+                                                                  "raw":  {
+                                                                              "language":  "json"
+                                                                          }
+                                                              }
+                                              }
+                                 },
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\"status 404\", () =\u003e pm.response.to.have.status(404));",
+                                                                   "pm.test(\"hata mesajý var\", () =\u003e pm.expect(pm.response.json().error.message).to.be.a(\"string\"));"
+                                                               ]
+                                                  }
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "14 Arama",
+                     "request":  {
+                                     "method":  "GET",
+                                     "header":  [
+
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/events?search=atölye",
+                                                 "host":  [
+                                                              "{{baseUrl}}"
+                                                          ],
+                                                 "path":  [
+                                                              "events"
+                                                          ],
+                                                 "query":  [
+                                                               {
+                                                                   "key":  "search",
+                                                                   "value":  "atölye"
+                                                               }
+                                                           ]
+                                             }
+                                 },
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\"status 200\", () =\u003e pm.response.to.have.status(200));",
+                                                                   "const list = pm.response.json();",
+                                                                   "pm.test(\"en az 1 sonuç\", () =\u003e pm.expect(list.length).to.be.at.least(1));",
+                                                                   "pm.test(\"hepsinin baþlýðýnda atölye\", () =\u003e list.forEach((e) =\u003e pm.expect(e.title.toLocaleLowerCase(\"tr\")).to.include(\"atölye\")));"
+                                                               ]
+                                                  }
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "15 Arama + kategori",
+                     "request":  {
+                                     "method":  "GET",
+                                     "header":  [
+
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/events?search=atölye\u0026category=Atölye",
+                                                 "host":  [
+                                                              "{{baseUrl}}"
+                                                          ],
+                                                 "path":  [
+                                                              "events"
+                                                          ],
+                                                 "query":  [
+                                                               {
+                                                                   "key":  "search",
+                                                                   "value":  "atölye"
+                                                               },
+                                                               {
+                                                                   "key":  "category",
+                                                                   "value":  "Atölye"
+                                                               }
+                                                           ]
+                                             }
+                                 },
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\"status 200\", () =\u003e pm.response.to.have.status(200));",
+                                                                   "const list = pm.response.json();",
+                                                                   "pm.test(\"hepsi Atölye kategorisinde\", () =\u003e list.forEach((e) =\u003e pm.expect(e.category).to.eql(\"Atölye\")));",
+                                                                   "pm.test(\"hepsinin baþlýðýnda atölye\", () =\u003e list.forEach((e) =\u003e pm.expect(e.title.toLocaleLowerCase(\"tr\")).to.include(\"atölye\")));"
+                                                               ]
+                                                  }
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "16 Yaklaþan etkinlikler",
+                     "request":  {
+                                     "method":  "GET",
+                                     "header":  [
+
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/events/upcoming",
+                                                 "host":  [
+                                                              "{{baseUrl}}"
+                                                          ],
+                                                 "path":  [
+                                                              "events",
+                                                              "upcoming"
+                                                          ]
+                                             }
+                                 },
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\"status 200\", () =\u003e pm.response.to.have.status(200));",
+                                                                   "const list = pm.response.json();",
+                                                                   "const d = (s) =\u003e { const [g, a, y] = s.split(\"-\").map(Number); return Date.UTC(y, a - 1, g); };",
+                                                                   "const n = new Date(); const bugun = Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate());",
+                                                                   "pm.test(\"geçmiþ tarihli yok\", () =\u003e list.forEach((e) =\u003e pm.expect(d(e.date), e.date).to.be.at.least(bugun)));",
+                                                                   "pm.test(\"en yakýn önce\", () =\u003e list.forEach((e, i) =\u003e i \u0026\u0026 pm.expect(d(e.date)).to.be.at.least(d(list[i - 1].date))));",
+                                                                   "pm.test(\"seed\u0027deki geçmiþ etkinlikler elendi\", () =\u003e pm.expect(list.length).to.be.below(Number(pm.collectionVariables.get(\"toplam\")) + 1));"
+                                                               ]
+                                                  }
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "17 Sil (204)",
+                     "request":  {
+                                     "method":  "DELETE",
+                                     "header":  [
+
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/events/{{newId}}",
+                                                 "host":  [
+                                                              "{{baseUrl}}"
+                                                          ],
+                                                 "path":  [
+                                                              "events",
+                                                              "{{newId}}"
+                                                          ]
+                                             }
+                                 },
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\"status 204\", () =\u003e pm.response.to.have.status(204));",
+                                                                   "pm.test(\"gövde boþ\", () =\u003e pm.expect(pm.response.text()).to.eql(\"\"));"
+                                                               ]
+                                                  }
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "18 Tekrar sil (404)",
+                     "request":  {
+                                     "method":  "DELETE",
+                                     "header":  [
+
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/events/{{newId}}",
+                                                 "host":  [
+                                                              "{{baseUrl}}"
+                                                          ],
+                                                 "path":  [
+                                                              "events",
+                                                              "{{newId}}"
+                                                          ]
+                                             }
+                                 },
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\"status 404\", () =\u003e pm.response.to.have.status(404));",
+                                                                   "pm.test(\"hata mesajý var\", () =\u003e pm.expect(pm.response.json().error.message).to.be.a(\"string\"));"
+                                                               ]
+                                                  }
+                                   }
+                               ]
+                 }
+             ],
+    "variable":  [
+                     {
+                         "key":  "baseUrl",
+                         "value":  "http://localhost:3000"
+                     },
+                     {
+                         "key":  "eventId",
+                         "value":  ""
+                     },
+                     {
+                         "key":  "newId",
+                         "value":  ""
+                     },
+                     {
+                         "key":  "toplam",
+                         "value":  ""
+                     }
+                 ]
 }
