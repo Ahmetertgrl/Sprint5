@@ -1,10 +1,4 @@
-import dns from "node:dns";
 import mongoose from "mongoose";
-
-// DNS SRV çözümleme hatasını (EBADRESP) engellemek için güvenilir DNS sunucuları tanımlanır
-try {
-  dns.setServers(["8.8.8.8", "1.1.1.1"]);
-} catch {}
 
 export async function connectDatabase() {
   const uri = process.env.MONGODB_URI;
@@ -13,6 +7,6 @@ export async function connectDatabase() {
   }
   await mongoose.connect(uri);
   const { host, name } = mongoose.connection;
-  const yer = uri.startsWith("mongodb+srv://") ? "Atlas" : "yerel";
+  const yer = (uri.startsWith("mongodb+srv://") || uri.includes("mongodb.net")) ? "Atlas" : "yerel";
   console.log(`MongoDB bağlandı (${yer}): ${host}/${name}`);
 }
