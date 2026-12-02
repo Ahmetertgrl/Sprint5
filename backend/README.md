@@ -1,78 +1,55 @@
-# Kampüs Etkinlikleri - Backend (Sprint 9: Tam CRUD - PATCH, DELETE ve Sorgular)
+# Kampüs Etkinlikleri - Backend (Sprint 10: Kayıt, Giriş, JWT ve Sahiplik)
 
-Express, Mongoose ve MongoDB Atlas ile geliştirilmiş tam teşekküllü REST API sunucusu.
+Express, Mongoose, bcryptjs ve JWT ile geliştirilmiş kimlik doğrulama ve yetkilendirme destekli REST API sunucusu.
 
 ## Çalıştırma Komutları
 
 Geliştirme ortamında çalıştırmak için:
 ```bash
 npm install
-npm run seed   # Veritabanını 6 örnek etkinlik (2'si geçmiş tarihli) ile sıfırlayıp doldurur
+npm run seed   # Veritabanındaki etkinlik ve kullanıcıları sıfırlar, seed kullanıcısı ile 6 etkinlik ekler
 npm run dev    # Sunucuyu izleme modunda başlatır
 ```
 
 Sunucu varsayılan olarak `http://localhost:3000` adresinde çalışır.
 
-Canlı modda çalıştırmak için:
-```bash
-npm start
-```
-
 ## Ortam Değişkenleri (Environment Variables)
 
-Sunucu yapılandırması `.env` dosyasından okunur:
+`.env` dosyasında bulunması gereken ayarlar (bkz: `.env.example`):
 - `PORT`: Dinlenecek port numarası (Varsayılan: `3000`)
-- `MONGODB_URI`: MongoDB bağlantı adresi (Atlas veya yerel veritabanı)
+- `MONGODB_URI`: MongoDB bağlantı adresi
+- `JWT_SECRET`: Token imzalamak için uzun rastgele gizli anahtar (zorunlu; tanımlı değilse sunucu başlamaz)
+- `JWT_EXPIRES_IN`: Token geçerlilik süresi (Varsayılan: `1h`)
 
-Örnek `.env.example`:
-```env
-PORT=3000
-MONGODB_URI=mongodb://127.0.0.1:27017/kampus
-```
-
-> **Güvenlik Uyarısı:** Gerçek MongoDB Atlas bağlantı adresi ve kullanıcı bilgileri asla git deposuna commit edilmez. Yalnızca yerel `.env` dosyasında saklanır.
-
-## Tarih Biçimi (GG-AA-YYYY)
-- API üzerinden gönderilen ve alınan tüm tarihler `"GG-AA-YYYY"` (örn: `"15-10-2026"`) biçimindedir.
-- Veritabanında gerçek Mongoose `Date` tipi olarak saklanır; kronolojik sıralama ve `$gte` sorguları doğru çalışır.
+> **Güvenlik Uyarısı:** `.env` dosyası ve gerçek `JWT_SECRET` / `MONGODB_URI` değerleri kesinlikle git deposuna eklenmez.
 
 ## REST Sözleşmesi
 
-| Method | Endpoint | Amaç | Başarılı | Hata | Durum |
+### Kimlik Doğrulama (Auth)
+| Method | Endpoint | Amaç | Başarılı | Hata |
+|---|---|---|---|---|
+| POST | `/auth/register` | Yeni kullanıcı kaydı (parola bcryptjs ile hashlenir) | 201 | 400, 409 |
+| POST | `/auth/login` | Kullanıcı girişi ve JWT token üretimi (`{ token, user }`) | 200 | 400, 401 |
+| GET | `/auth/me` | Bearer token sahibinin profil bilgisi (`requireAuth`) | 200 | 401 |
+
+### Etkinlikler (Events)
+| Method | Endpoint | Amaç | Yetki | Başarılı | Hata |
 |---|---|---|---|---|---|
-| GET | `/health` | Sunucu sağlık kontrolü (`student: "2416501029"`) | 200 | — | çalışıyor |
-| GET | `/events?search=&category=` | Etkinlik listesi, başlıkta arama (`?search=`) ve kategori filtresi (`?category=`) | 200 | — | çalışıyor |
-| GET | `/events/upcoming` | Bugünden itibaren yaklaşan etkinlikler (tarihe göre sıralı) | 200 | — | çalışıyor |
-| GET | `/events/:id` | Belirli bir etkinliğin detayı (Geçersiz veya bulunamayan id: 404) | 200 | 404 | çalışıyor |
-| POST | `/events` | Yeni etkinlik oluşturma (Schema doğrulama veya geçersiz tarih: 400) | 201 | 400 | çalışıyor |
-| PATCH | `/events/:id` | Etkinliği kısmi güncelleme (`_id` vb. korunan alanlar veya kural ihlali: 400, bulunamazsa: 404) | 200 | 400, 404 | çalışıyor |
-| DELETE | `/events/:id` | Etkinliği silme (Bulunamazsa: 404) | 204 | 404 | çalışıyor |
+| GET | `/health` | Sunucu sağlık kontrolü (`student: "2416501029"`) | Herkes | 200 | — |
+| GET | `/events?search=&category=` | Etkinlik listesi, arama ve kategori filtresi | Herkes | 200 | — |
+| GET | `/events/upcoming` | Bugünden itibaren yaklaşan etkinlikler | Herkes | 200 | — |
+| GET | `/events/:id` | Belirli bir etkinliğin detayı | Herkes | 200 | 404 |
+| POST | `/events` | Yeni etkinlik oluşturma (`owner` token'dan alınır) | Token (`401`) | 201 | 400, 401 |
+| PATCH | `/events/:id` | Etkinliği güncelleme (`owner` değiştirilemez) | Token + Sahip (`401`, `403`) | 200 | 400, 401, 403, 404 |
+| DELETE | `/events/:id` | Etkinliği silme | Token + Sahip (`401`, `403`) | 204 | 401, 403, 404 |
 
-### Durum Kodları (Status Codes)
-- **200 OK:** İstek başarılı tamamlandı.
-- **201 Created:** Yeni kayıt oluşturuldu.
-- **204 No Content:** Kayıt silindi (yanıt gövdesi boştur).
-- **400 Bad Request:** Doğrulama hatası (`ValidationError`, `CastError`, korunan alan değiştirme, boş gövde, geçersiz tarih).
-- **404 Not Found:** Geçersiz/bulunamayan id veya eşleşmeyen rota (`Route not found` / `Event not found`).
-- **500 Internal Server Error:** Sunucu içi hata (`Server error`).
+## Postman / Newman Testi
+Koleksiyon dosyası: `backend/requests/kampus-api.json`
 
-### Hata Yanıt Formatı
-```json
-{
-  "error": {
-    "message": "Hata açıklaması"
-  }
-}
-```
-
-## Postman & Newman ile Otomatik Test
-Test koleksiyonu `backend/requests/kampus-api.json` dosyası içerisindedir (18 istek, 45 test).
-
-Backend açıkken terminalde testleri koşmak için:
+Sunucu açıkken çalıştırmak için:
 ```bash
-newman run https://webdersi.vercel.app/test.json
+npm test
 ```
-Sonuçlar `backend/requests/run-results.json` dosyasında saklanır.
 
 ## Öğrenci Bilgileri
 - **Öğrenci No:** 2416501029
