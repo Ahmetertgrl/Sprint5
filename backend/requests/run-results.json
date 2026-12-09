@@ -5,7 +5,7 @@
     },
     "item": [
       {
-        "id": "02fb538d-8a26-478f-934d-97d9bb62ca51",
+        "id": "3b676e25-c46c-41a8-9da7-4c0be3244f70",
         "name": "01 Health",
         "request": {
           "url": {
@@ -25,7 +25,7 @@
           {
             "listen": "test",
             "script": {
-              "id": "3ce0ef33-2911-4ebd-8815-83c1e3079c50",
+              "id": "39b3db10-6d9d-4b13-ac1c-e1467325fab0",
               "type": "text/javascript",
               "exec": [
                 "pm.test(\"status 200\", () => pm.response.to.have.status(200));",
@@ -33,13 +33,13 @@
                 "pm.test(\"status ok\", () => pm.expect(b.status).to.eql(\"ok\"));",
                 "pm.test(\"student dolu\", () => pm.expect(String(b.student || \"\")).to.eql(\"2416501029\"));"
               ],
-              "_lastExecutionId": "22c0976a-dd1d-4046-844c-e48613a38a88"
+              "_lastExecutionId": "fcb99be4-517c-4bfb-bbf5-2c34000fe18d"
             }
           }
         ]
       },
       {
-        "id": "e68d1b11-acdb-4aa3-88b2-17b591ca0b4d",
+        "id": "ade92627-7075-4895-8417-9e139dad1e91",
         "name": "02 Etkinlik listesi (GET serbest)",
         "request": {
           "url": {
@@ -59,7 +59,7 @@
           {
             "listen": "test",
             "script": {
-              "id": "ff2bab41-bb79-42a8-b396-afb111b2458a",
+              "id": "e52eb375-a7a6-405d-9cb9-276d7a727a44",
               "type": "text/javascript",
               "exec": [
                 "pm.test(\"status 200\", () => pm.response.to.have.status(200));",
@@ -71,13 +71,13 @@
                 "});",
                 "pm.collectionVariables.set(\"eventId\", list[0]._id);"
               ],
-              "_lastExecutionId": "c1b5a0a2-cfe5-44ed-93b3-1a3dfd738054"
+              "_lastExecutionId": "91b1f236-7514-4ab1-8add-56c294e8e674"
             }
           }
         ]
       },
       {
-        "id": "08d0da6c-73ac-46c6-ad04-98d861b7f502",
+        "id": "db79f333-6758-4ab1-9283-e345b53b1c0c",
         "name": "03 Yaklaşan etkinlikler (GET serbest)",
         "request": {
           "url": {
@@ -98,20 +98,20 @@
           {
             "listen": "test",
             "script": {
-              "id": "d3c7c088-b21e-4b84-a638-a38cf917f3ef",
+              "id": "3cd7d96d-60da-4039-b36f-9b6ebf7381e8",
               "type": "text/javascript",
               "exec": [
                 "pm.test(\"status 200\", () => pm.response.to.have.status(200));",
                 "const list = pm.response.json();",
                 "pm.test(\"liste döndü\", () => pm.expect(list).to.be.an(\"array\"));"
               ],
-              "_lastExecutionId": "4ff967fe-9a9c-4b20-917d-ddee99ce413e"
+              "_lastExecutionId": "029a861c-2abb-492f-aa6a-4fdbe6a0a78f"
             }
           }
         ]
       },
       {
-        "id": "0a02c786-7d10-4125-916b-13ca86ed7355",
+        "id": "80ce92b1-23ee-42c4-bdda-f4dbd3fe8665",
         "name": "04 Tek etkinlik (GET serbest)",
         "request": {
           "url": {
@@ -132,19 +132,19 @@
           {
             "listen": "test",
             "script": {
-              "id": "7b2830b8-6cd8-4972-b8ee-93052d1d1e78",
+              "id": "1feb21a9-c874-42ca-b28d-3d55cf06ebe2",
               "type": "text/javascript",
               "exec": [
                 "pm.test(\"status 200\", () => pm.response.to.have.status(200));",
                 "pm.test(\"doğru kayıt\", () => pm.expect(pm.response.json()._id).to.eql(pm.collectionVariables.get(\"eventId\")));"
               ],
-              "_lastExecutionId": "acdcabd3-92f3-4e83-8362-e4c880ebcb94"
+              "_lastExecutionId": "dd164f3d-1149-4fb4-b321-ef90b3df93ae"
             }
           }
         ]
       },
       {
-        "id": "ec5153b6-d888-4d14-8442-ad01777f6611",
+        "id": "b75a7a06-1859-46a0-940f-e79f7247b951",
         "name": "05 Register eksik alan (400)",
         "request": {
           "url": {
@@ -175,19 +175,19 @@
           {
             "listen": "test",
             "script": {
-              "id": "7a3271f3-118c-4892-9fce-676630479130",
+              "id": "5014fb8f-f0e2-4764-bf7c-590edeb237f9",
               "type": "text/javascript",
               "exec": [
                 "pm.test(\"status 400\", () => pm.response.to.have.status(400));",
                 "pm.test(\"hata mesajı var\", () => pm.expect(pm.response.json().error.message).to.be.a(\"string\"));"
               ],
-              "_lastExecutionId": "186c97eb-4148-4684-a554-56cadac4c3b8"
+              "_lastExecutionId": "a7995c42-a227-442d-a87e-1ae0a4f79f3c"
             }
           }
         ]
       },
       {
-        "id": "0950ef38-e3bb-4f3d-97d6-5f4bf893ad1d",
+        "id": "8f0bc2a0-2818-4b7d-9923-6abff4303c59",
         "name": "06 Register Kullanıcı A (201)",
         "request": {
           "url": {
@@ -218,7 +218,7 @@
           {
             "listen": "test",
             "script": {
-              "id": "0383f6d4-ff9f-41ef-b6ce-d2267e4d8b61",
+              "id": "67bc2c7c-7060-4245-99f7-f7992752c3dc",
               "type": "text/javascript",
               "exec": [
                 "pm.test(\"status 201\", () => pm.response.to.have.status(201));",
@@ -226,13 +226,13 @@
                 "pm.test(\"passwordHash yok\", () => pm.expect(u).to.not.have.property(\"passwordHash\"));",
                 "pm.collectionVariables.set(\"userAId\", u._id);"
               ],
-              "_lastExecutionId": "5a786198-2f9d-45c0-aa6f-c7d885da2135"
+              "_lastExecutionId": "957c0e59-9523-479d-a6cb-b2ce7e1c2d53"
             }
           }
         ]
       },
       {
-        "id": "1777514e-4fa0-43e5-a8d0-eb62437ddb84",
+        "id": "736840b9-b1a1-401d-a3bc-d7fa7f40277e",
         "name": "07 Register aynı e-posta (409)",
         "request": {
           "url": {
@@ -263,19 +263,19 @@
           {
             "listen": "test",
             "script": {
-              "id": "a6944ef2-b15b-4692-a3f7-f1c871f25a31",
+              "id": "16b2d2f3-591c-49c5-82b3-38f94e71c01f",
               "type": "text/javascript",
               "exec": [
                 "pm.test(\"status 409\", () => pm.response.to.have.status(409));",
                 "pm.test(\"hata mesajı var\", () => pm.expect(pm.response.json().error.message).to.be.a(\"string\"));"
               ],
-              "_lastExecutionId": "5972b8c2-016a-4870-b4b5-54e5340a0fa0"
+              "_lastExecutionId": "8259d234-e252-470f-ac1f-d6255a54e474"
             }
           }
         ]
       },
       {
-        "id": "faa35505-b356-4002-a5b4-428c33e92e61",
+        "id": "9a011bb5-cccc-4f34-a7d1-d63c7e788887",
         "name": "08 Register Kullanıcı B (201)",
         "request": {
           "url": {
@@ -306,7 +306,7 @@
           {
             "listen": "test",
             "script": {
-              "id": "a9f43225-bd8a-43f3-b8a2-eea6a953c858",
+              "id": "78691d92-e023-4961-975f-e48c57d75450",
               "type": "text/javascript",
               "exec": [
                 "pm.test(\"status 201\", () => pm.response.to.have.status(201));",
@@ -314,13 +314,13 @@
                 "pm.test(\"passwordHash yok\", () => pm.expect(u).to.not.have.property(\"passwordHash\"));",
                 "pm.collectionVariables.set(\"userBId\", u._id);"
               ],
-              "_lastExecutionId": "458389f6-ab56-436c-870e-dd0c8c5bf4e4"
+              "_lastExecutionId": "08f61857-9234-4c0a-a8f8-36f8a0ea9aa6"
             }
           }
         ]
       },
       {
-        "id": "2db2744b-380a-4a4f-af77-e3b2f1a4140b",
+        "id": "b853d1c6-7add-441f-9dd4-b74977fdba11",
         "name": "09 Login yanlış parola (401)",
         "request": {
           "url": {
@@ -351,19 +351,19 @@
           {
             "listen": "test",
             "script": {
-              "id": "aba93f74-5a82-4cc1-83fe-fadd905596c3",
+              "id": "4059d6b9-111d-4a30-a832-1b14aeb40542",
               "type": "text/javascript",
               "exec": [
                 "pm.test(\"status 401\", () => pm.response.to.have.status(401));",
                 "pm.test(\"hata mesajı var\", () => pm.expect(pm.response.json().error.message).to.be.a(\"string\"));"
               ],
-              "_lastExecutionId": "84ae432f-4f4c-40a9-907b-80adfb456878"
+              "_lastExecutionId": "f9c82eb2-6163-46df-9e2b-c223c65657cf"
             }
           }
         ]
       },
       {
-        "id": "7f1a9089-ba66-4e5d-a692-3990cd527e26",
+        "id": "17882735-5cea-41b4-b5ca-e3c02994ca89",
         "name": "10 Login Kullanıcı A (200)",
         "request": {
           "url": {
@@ -394,7 +394,7 @@
           {
             "listen": "test",
             "script": {
-              "id": "74908bbf-6f4e-4ea4-82da-a016b44637fa",
+              "id": "9e47468e-bb1f-4a19-950f-0cf2474a05a5",
               "type": "text/javascript",
               "exec": [
                 "pm.test(\"status 200\", () => pm.response.to.have.status(200));",
@@ -403,13 +403,13 @@
                 "pm.test(\"passwordHash yok\", () => pm.expect(b.user).to.not.have.property(\"passwordHash\"));",
                 "pm.collectionVariables.set(\"tokenA\", b.token);"
               ],
-              "_lastExecutionId": "bb287a23-d5bd-4ea6-9586-faae10ce8b0b"
+              "_lastExecutionId": "3481d599-51a7-4544-bd07-328d8c54cce6"
             }
           }
         ]
       },
       {
-        "id": "6e84bbd5-3c16-4035-bb20-ada73df95912",
+        "id": "b46e9e9e-ae48-45d7-8579-b85e673a3f37",
         "name": "11 Login Kullanıcı B (200)",
         "request": {
           "url": {
@@ -440,7 +440,7 @@
           {
             "listen": "test",
             "script": {
-              "id": "9c82ffc0-9422-403c-a699-0572c3992503",
+              "id": "a54df345-cb9d-4a11-9a6b-8a5d97a24cf7",
               "type": "text/javascript",
               "exec": [
                 "pm.test(\"status 200\", () => pm.response.to.have.status(200));",
@@ -448,13 +448,13 @@
                 "pm.test(\"token var\", () => pm.expect(b.token).to.be.a(\"string\"));",
                 "pm.collectionVariables.set(\"tokenB\", b.token);"
               ],
-              "_lastExecutionId": "5c214271-6a69-4e7d-b2e7-9da3bc8713f1"
+              "_lastExecutionId": "9fb482ad-d2e2-42cb-bf70-aa42a2c5dcab"
             }
           }
         ]
       },
       {
-        "id": "8ee78244-383f-4a60-804c-8ee48bc27b34",
+        "id": "927a42ef-cfd0-4443-8da6-c915254d9218",
         "name": "12 Me tokensız (401)",
         "request": {
           "url": {
@@ -475,18 +475,18 @@
           {
             "listen": "test",
             "script": {
-              "id": "9d92a871-11b5-422b-9dae-a313b07d4452",
+              "id": "bb8bd095-891a-4e7f-bf69-d1d2b36d0bd4",
               "type": "text/javascript",
               "exec": [
                 "pm.test(\"status 401\", () => pm.response.to.have.status(401));"
               ],
-              "_lastExecutionId": "a23dceb7-040f-40e9-b3c0-81552b2762a5"
+              "_lastExecutionId": "536fb476-a15b-4b02-919c-232f3256f8d8"
             }
           }
         ]
       },
       {
-        "id": "cc4e2e34-2c70-4d27-880e-fdf7f649160e",
+        "id": "010d6f12-c110-429a-ae0d-1d605d4f0dc5",
         "name": "13 Me bozuk token (401)",
         "request": {
           "url": {
@@ -517,18 +517,18 @@
           {
             "listen": "test",
             "script": {
-              "id": "148909d2-063e-4ccb-8563-2c5b2bc005f5",
+              "id": "6aff4e65-86da-4e0c-ba54-a84ebc65c96b",
               "type": "text/javascript",
               "exec": [
                 "pm.test(\"status 401\", () => pm.response.to.have.status(401));"
               ],
-              "_lastExecutionId": "584d924f-c4b4-47a1-9799-7699bd291af9"
+              "_lastExecutionId": "09add3ec-459e-457b-9677-bd7602d86175"
             }
           }
         ]
       },
       {
-        "id": "931931e3-59b1-479a-91bf-30dec5b2b96d",
+        "id": "0500e054-0e14-468c-bd90-c689048e2dee",
         "name": "14 Me geçerli token (200)",
         "request": {
           "url": {
@@ -559,7 +559,7 @@
           {
             "listen": "test",
             "script": {
-              "id": "4e99ea6e-3156-4199-bf35-1720f5d05ffc",
+              "id": "93b74b4c-80ff-498e-93cc-43440dba6fd8",
               "type": "text/javascript",
               "exec": [
                 "pm.test(\"status 200\", () => pm.response.to.have.status(200));",
@@ -567,13 +567,13 @@
                 "pm.test(\"doğru kullanıcı\", () => pm.expect(u._id).to.eql(pm.collectionVariables.get(\"userAId\")));",
                 "pm.test(\"passwordHash yok\", () => pm.expect(u).to.not.have.property(\"passwordHash\"));"
               ],
-              "_lastExecutionId": "04f2217e-a360-42d8-89c7-d24176578d02"
+              "_lastExecutionId": "b979ec2c-521b-4aa8-b4d3-b464a004b921"
             }
           }
         ]
       },
       {
-        "id": "abc12acc-1c20-4fe1-8d57-b0499a9dbfec",
+        "id": "8eb84a2a-0be1-4162-ba03-22dcb07134ba",
         "name": "15 Etkinlik oluştur tokensız (401)",
         "request": {
           "url": {
@@ -603,18 +603,18 @@
           {
             "listen": "test",
             "script": {
-              "id": "cbdf174f-3357-4be9-a4d1-545bd3c53bf0",
+              "id": "d886445c-42c7-4844-9641-941ee219d2d0",
               "type": "text/javascript",
               "exec": [
                 "pm.test(\"status 401\", () => pm.response.to.have.status(401));"
               ],
-              "_lastExecutionId": "1e6c44e4-8413-4c42-b966-b43d6bef9a81"
+              "_lastExecutionId": "b89e62e0-3e41-4343-a7a0-8c8436ba9d7b"
             }
           }
         ]
       },
       {
-        "id": "63db359b-7d78-4179-bdb8-90ec1cf4d5ea",
+        "id": "83a19d31-ae5f-45c0-82d3-cb06810b528a",
         "name": "16 Etkinlik oluştur A ile (201, sahte owner yoksayılır)",
         "request": {
           "url": {
@@ -654,7 +654,7 @@
           {
             "listen": "test",
             "script": {
-              "id": "2d2d47b7-e900-4397-a4a4-0d133b7e8577",
+              "id": "99dbc8da-0466-494e-9793-de96e7d4cd7e",
               "type": "text/javascript",
               "exec": [
                 "pm.test(\"status 201\", () => pm.response.to.have.status(201));",
@@ -662,13 +662,13 @@
                 "pm.test(\"owner token sahibi A\", () => pm.expect(e.owner).to.eql(pm.collectionVariables.get(\"userAId\")));",
                 "pm.collectionVariables.set(\"newEventId\", e._id);"
               ],
-              "_lastExecutionId": "8ebf688c-1d6e-4046-82da-26bb0aae626d"
+              "_lastExecutionId": "6d38bec1-8d2f-4f61-a83b-49b5c9aeedc5"
             }
           }
         ]
       },
       {
-        "id": "94cf804b-0952-49d3-8e8f-0a0b1dc08f81",
+        "id": "badc1294-6fd0-4291-b64b-21a1e84d25b9",
         "name": "17 Başkasının etkinliğini güncelle B ile (403)",
         "request": {
           "url": {
@@ -709,18 +709,18 @@
           {
             "listen": "test",
             "script": {
-              "id": "e4dd4b73-f3af-4078-9dd3-bea5a1ecf40c",
+              "id": "56c8f81a-cd99-46d2-b801-636cc0e00f10",
               "type": "text/javascript",
               "exec": [
                 "pm.test(\"status 403\", () => pm.response.to.have.status(403));"
               ],
-              "_lastExecutionId": "a61ad93b-8023-454c-af4b-dcb428a35477"
+              "_lastExecutionId": "77dad199-1643-4387-990f-b3366e00da13"
             }
           }
         ]
       },
       {
-        "id": "3d382c7b-2dc7-46e1-9d39-dd942672e766",
+        "id": "282171a4-e116-48c4-afd6-ebc8cb7f6c2a",
         "name": "18 Başkasının etkinliğini sil B ile (403)",
         "request": {
           "url": {
@@ -751,18 +751,18 @@
           {
             "listen": "test",
             "script": {
-              "id": "c926eb8c-a8d1-4045-bda5-581562a22d32",
+              "id": "b3ed1e9e-4176-47df-b1c3-fb44d6c1a190",
               "type": "text/javascript",
               "exec": [
                 "pm.test(\"status 403\", () => pm.response.to.have.status(403));"
               ],
-              "_lastExecutionId": "4ca7757c-1420-40bb-8963-28e7772c2039"
+              "_lastExecutionId": "efdeba99-f3ce-4ef4-9b0f-86608d2d8e96"
             }
           }
         ]
       },
       {
-        "id": "8470e289-9ce8-4be3-83d3-f9c366164022",
+        "id": "c11d474d-f1a7-46b3-a38e-4c6563c39d82",
         "name": "19 Kendi etkinliğini güncelle A ile (200)",
         "request": {
           "url": {
@@ -803,19 +803,19 @@
           {
             "listen": "test",
             "script": {
-              "id": "bd7b5785-d480-453c-826b-4abad20bee1d",
+              "id": "d64c006c-2d77-4d91-88ef-63c7d6b3f24c",
               "type": "text/javascript",
               "exec": [
                 "pm.test(\"status 200\", () => pm.response.to.have.status(200));",
                 "pm.test(\"capacity 55\", () => pm.expect(pm.response.json().capacity).to.eql(55));"
               ],
-              "_lastExecutionId": "c8e50d6f-b5dc-4730-a4a0-f6f7b2577e94"
+              "_lastExecutionId": "8b5524c4-d9c7-4e12-be86-bf9d6c5b29f6"
             }
           }
         ]
       },
       {
-        "id": "a7628733-4853-4ece-b6eb-47c4bb1ff5e0",
+        "id": "1a6dcc05-e051-4cb9-8049-7fc622679e3a",
         "name": "20 Kendi etkinliğini sil A ile (204)",
         "request": {
           "url": {
@@ -846,13 +846,13 @@
           {
             "listen": "test",
             "script": {
-              "id": "0a0d5a74-60aa-42bc-bdee-a53073306738",
+              "id": "3a3832c4-a844-4771-90c5-5df8ebbcd719",
               "type": "text/javascript",
               "exec": [
                 "pm.test(\"status 204\", () => pm.response.to.have.status(204));",
                 "pm.test(\"gövde boş\", () => pm.expect(pm.response.text()).to.eql(\"\"));"
               ],
-              "_lastExecutionId": "4b3a136d-1212-431a-83b2-230583e7388c"
+              "_lastExecutionId": "49f47db3-7f1a-4226-a28d-2b03da18aadb"
             }
           }
         ]
@@ -907,11 +907,11 @@
     }
   },
   "environment": {
-    "id": "5ed59c19-c9e1-494f-aa09-98a5b5c987f0",
+    "id": "a1cb71ad-2885-40fc-819d-a206120f399e",
     "values": []
   },
   "globals": {
-    "id": "7b5ad397-d2be-4eba-a173-3b6af0f8da28",
+    "id": "e3381edc-69dc-49fd-a70d-7c5228c30b62",
     "values": []
   },
   "run": {
@@ -963,10 +963,10 @@
       }
     },
     "timings": {
-      "responseAverage": 142.85,
-      "responseMin": 3,
-      "responseMax": 301,
-      "responseSd": 94.14790226022032,
+      "responseAverage": 100.75000000000001,
+      "responseMin": 6,
+      "responseMax": 279,
+      "responseSd": 74.08432695246681,
       "dnsAverage": 0,
       "dnsMin": 0,
       "dnsMax": 0,
@@ -975,8 +975,8 @@
       "firstByteMin": 0,
       "firstByteMax": 0,
       "firstByteSd": 0,
-      "started": 1796198846547,
-      "completed": 1796198851064
+      "started": 1796805830934,
+      "completed": 1796805834582
     },
     "executions": [
       {
@@ -989,11 +989,11 @@
           "eof": false,
           "bof": true,
           "cr": false,
-          "ref": "10f75d95-1c48-400b-91a7-17890965a08d",
-          "httpRequestId": "1e39289e-ef9a-495c-9f4e-2706ac41d2c0"
+          "ref": "21306df7-637d-4cf9-8471-5cfe62c2ea9f",
+          "httpRequestId": "2d414e7d-57c0-464d-a30d-1cba4925d802"
         },
         "item": {
-          "id": "02fb538d-8a26-478f-934d-97d9bb62ca51",
+          "id": "3b676e25-c46c-41a8-9da7-4c0be3244f70",
           "name": "01 Health",
           "request": {
             "url": {
@@ -1013,7 +1013,7 @@
             {
               "listen": "test",
               "script": {
-                "id": "3ce0ef33-2911-4ebd-8815-83c1e3079c50",
+                "id": "39b3db10-6d9d-4b13-ac1c-e1467325fab0",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"status 200\", () => pm.response.to.have.status(200));",
@@ -1021,7 +1021,7 @@
                   "pm.test(\"status ok\", () => pm.expect(b.status).to.eql(\"ok\"));",
                   "pm.test(\"student dolu\", () => pm.expect(String(b.student || \"\")).to.eql(\"2416501029\"));"
                 ],
-                "_lastExecutionId": "22c0976a-dd1d-4046-844c-e48613a38a88"
+                "_lastExecutionId": "fcb99be4-517c-4bfb-bbf5-2c34000fe18d"
               }
             }
           ]
@@ -1057,7 +1057,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "57ed826f-6d71-4167-ba7d-1998dae51555",
+              "value": "eea87c8b-239e-4039-9730-8c622e1c8881",
               "system": true
             },
             {
@@ -1079,7 +1079,7 @@
           "method": "GET"
         },
         "response": {
-          "id": "bc1bf719-2ddd-4aec-8338-e4e690bda66b",
+          "id": "6bec2378-2018-4af1-b6cb-8d424f9a127c",
           "status": "OK",
           "code": 200,
           "header": [
@@ -1089,7 +1089,11 @@
             },
             {
               "key": "Access-Control-Allow-Origin",
-              "value": "*"
+              "value": "http://localhost:5173"
+            },
+            {
+              "key": "Vary",
+              "value": "Origin"
             },
             {
               "key": "Content-Type",
@@ -1101,11 +1105,11 @@
             },
             {
               "key": "ETag",
-              "value": "W/\"48-5b3F7gWWMwXp3q3Wpqw5ZVdoqdk\""
+              "value": "W/\"48-FlbZ6X4jNjGa4giFMZgjfGGLMYk\""
             },
             {
               "key": "Date",
-              "value": "Wed, 02 Dec 2026 08:07:26 GMT"
+              "value": "Wed, 09 Dec 2026 08:43:50 GMT"
             },
             {
               "key": "Connection",
@@ -1151,20 +1155,20 @@
               50,
               45,
               48,
-              50,
+              57,
               84,
               48,
               56,
               58,
-              48,
-              55,
+              52,
+              51,
               58,
-              50,
-              54,
+              53,
+              48,
               46,
-              53,
-              56,
-              53,
+              57,
+              55,
+              52,
               90,
               34,
               44,
@@ -1194,10 +1198,10 @@
             ]
           },
           "cookie": [],
-          "responseTime": 37,
+          "responseTime": 41,
           "responseSize": 72
         },
-        "id": "02fb538d-8a26-478f-934d-97d9bb62ca51",
+        "id": "3b676e25-c46c-41a8-9da7-4c0be3244f70",
         "assertions": [
           {
             "assertion": "status 200",
@@ -1215,15 +1219,15 @@
       },
       {
         "cursor": {
-          "ref": "0d47c633-e054-4274-b43a-09cfb7ead930",
+          "ref": "d120f7ae-cda6-4c42-a6c9-6f0f06575e22",
           "length": 20,
           "cycles": 1,
           "position": 1,
           "iteration": 0,
-          "httpRequestId": "42b2e375-466f-48fd-b530-52ea29227564"
+          "httpRequestId": "b519239f-37db-47cf-a32d-86d088f79301"
         },
         "item": {
-          "id": "e68d1b11-acdb-4aa3-88b2-17b591ca0b4d",
+          "id": "ade92627-7075-4895-8417-9e139dad1e91",
           "name": "02 Etkinlik listesi (GET serbest)",
           "request": {
             "url": {
@@ -1243,7 +1247,7 @@
             {
               "listen": "test",
               "script": {
-                "id": "ff2bab41-bb79-42a8-b396-afb111b2458a",
+                "id": "e52eb375-a7a6-405d-9cb9-276d7a727a44",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"status 200\", () => pm.response.to.have.status(200));",
@@ -1255,7 +1259,7 @@
                   "});",
                   "pm.collectionVariables.set(\"eventId\", list[0]._id);"
                 ],
-                "_lastExecutionId": "c1b5a0a2-cfe5-44ed-93b3-1a3dfd738054"
+                "_lastExecutionId": "91b1f236-7514-4ab1-8add-56c294e8e674"
               }
             }
           ]
@@ -1291,7 +1295,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "c9965c3a-6f57-4c2e-92e3-975cf76c5f6a",
+              "value": "c030a94f-a24b-4647-a64b-ebc64454df59",
               "system": true
             },
             {
@@ -1313,7 +1317,7 @@
           "method": "GET"
         },
         "response": {
-          "id": "620d7af1-bca5-4a2d-8957-3953ec10e4f3",
+          "id": "87ad257b-5f48-4e13-b894-9de9969a07c1",
           "status": "OK",
           "code": 200,
           "header": [
@@ -1323,7 +1327,11 @@
             },
             {
               "key": "Access-Control-Allow-Origin",
-              "value": "*"
+              "value": "http://localhost:5173"
+            },
+            {
+              "key": "Vary",
+              "value": "Origin"
             },
             {
               "key": "Content-Type",
@@ -1335,11 +1343,11 @@
             },
             {
               "key": "ETag",
-              "value": "W/\"abe-ICesYlMlHgYPNXoVQsMJcMsq7ik\""
+              "value": "W/\"abe-lazRLgx31+FDhFDUW7t6WmAlZxE\""
             },
             {
               "key": "Date",
-              "value": "Wed, 02 Dec 2026 08:07:26 GMT"
+              "value": "Wed, 09 Dec 2026 08:43:51 GMT"
             },
             {
               "key": "Connection",
@@ -1364,28 +1372,28 @@
               34,
               54,
               98,
-              48,
-              102,
-              100,
               49,
-              97,
-              48,
-              102,
-              48,
-              56,
-              98,
-              48,
-              51,
-              56,
-              98,
-              56,
-              55,
-              56,
+              57,
+              49,
+              52,
               99,
+              48,
               100,
-              99,
-              97,
+              52,
+              49,
+              56,
+              98,
+              56,
+              101,
+              56,
+              100,
               51,
+              51,
+              101,
+              101,
+              50,
+              54,
+              56,
               34,
               44,
               34,
@@ -1707,28 +1715,28 @@
               34,
               54,
               98,
-              48,
-              102,
-              100,
               49,
-              97,
-              48,
-              102,
-              48,
-              56,
-              98,
-              48,
-              51,
-              56,
-              98,
-              56,
-              55,
-              56,
+              57,
+              49,
+              52,
               99,
+              48,
               100,
-              99,
-              97,
+              52,
+              49,
+              56,
+              98,
+              56,
+              101,
+              56,
+              100,
+              51,
+              51,
+              101,
+              101,
               50,
+              54,
+              55,
               34,
               44,
               34,
@@ -1761,20 +1769,20 @@
               50,
               45,
               48,
-              50,
+              57,
               84,
               48,
               56,
               58,
-              48,
-              54,
-              58,
-              53,
-              54,
-              46,
-              54,
               52,
               51,
+              58,
+              52,
+              52,
+              46,
+              56,
+              54,
+              53,
               90,
               34,
               44,
@@ -1800,20 +1808,20 @@
               50,
               45,
               48,
-              50,
+              57,
               84,
               48,
               56,
               58,
-              48,
-              54,
-              58,
-              53,
-              54,
-              46,
-              54,
               52,
               51,
+              58,
+              52,
+              52,
+              46,
+              56,
+              54,
+              53,
               90,
               34,
               125,
@@ -1828,28 +1836,28 @@
               34,
               54,
               98,
-              48,
-              102,
-              100,
               49,
-              97,
-              48,
-              102,
-              48,
-              56,
-              98,
-              48,
-              51,
-              56,
-              98,
-              56,
-              55,
-              56,
-              99,
-              100,
-              99,
-              97,
+              57,
+              49,
               52,
+              99,
+              48,
+              100,
+              52,
+              49,
+              56,
+              98,
+              56,
+              101,
+              56,
+              100,
+              51,
+              51,
+              101,
+              101,
+              50,
+              54,
+              57,
               34,
               44,
               34,
@@ -2145,28 +2153,28 @@
               34,
               54,
               98,
-              48,
-              102,
-              100,
               49,
-              97,
-              48,
-              102,
-              48,
-              56,
-              98,
-              48,
-              51,
-              56,
-              98,
-              56,
-              55,
-              56,
+              57,
+              49,
+              52,
               99,
+              48,
               100,
-              99,
-              97,
+              52,
+              49,
+              56,
+              98,
+              56,
+              101,
+              56,
+              100,
+              51,
+              51,
+              101,
+              101,
               50,
+              54,
+              55,
               34,
               44,
               34,
@@ -2199,20 +2207,20 @@
               50,
               45,
               48,
-              50,
+              57,
               84,
               48,
               56,
               58,
-              48,
-              54,
-              58,
-              53,
-              54,
-              46,
-              54,
               52,
               51,
+              58,
+              52,
+              52,
+              46,
+              56,
+              54,
+              54,
               90,
               34,
               44,
@@ -2238,20 +2246,20 @@
               50,
               45,
               48,
-              50,
+              57,
               84,
               48,
               56,
               58,
-              48,
-              54,
-              58,
-              53,
-              54,
-              46,
-              54,
               52,
               51,
+              58,
+              52,
+              52,
+              46,
+              56,
+              54,
+              54,
               90,
               34,
               125,
@@ -2266,28 +2274,28 @@
               34,
               54,
               98,
-              48,
-              102,
-              100,
               49,
-              97,
-              48,
-              102,
-              48,
-              56,
-              98,
-              48,
-              51,
-              56,
-              98,
-              56,
-              55,
-              56,
+              57,
+              49,
+              52,
               99,
+              48,
               100,
-              99,
+              52,
+              49,
+              56,
+              98,
+              56,
+              101,
+              56,
+              100,
+              51,
+              51,
+              101,
+              101,
+              50,
+              54,
               97,
-              53,
               34,
               44,
               34,
@@ -2610,28 +2618,28 @@
               34,
               54,
               98,
-              48,
-              102,
-              100,
               49,
-              97,
-              48,
-              102,
-              48,
-              56,
-              98,
-              48,
-              51,
-              56,
-              98,
-              56,
-              55,
-              56,
+              57,
+              49,
+              52,
               99,
+              48,
               100,
-              99,
-              97,
+              52,
+              49,
+              56,
+              98,
+              56,
+              101,
+              56,
+              100,
+              51,
+              51,
+              101,
+              101,
               50,
+              54,
+              55,
               34,
               44,
               34,
@@ -2664,20 +2672,20 @@
               50,
               45,
               48,
-              50,
+              57,
               84,
               48,
               56,
               58,
-              48,
-              54,
-              58,
-              53,
-              54,
-              46,
-              54,
               52,
               51,
+              58,
+              52,
+              52,
+              46,
+              56,
+              54,
+              54,
               90,
               34,
               44,
@@ -2703,20 +2711,20 @@
               50,
               45,
               48,
-              50,
+              57,
               84,
               48,
               56,
               58,
-              48,
-              54,
-              58,
-              53,
-              54,
-              46,
-              54,
               52,
               51,
+              58,
+              52,
+              52,
+              46,
+              56,
+              54,
+              54,
               90,
               34,
               125,
@@ -2731,28 +2739,28 @@
               34,
               54,
               98,
-              48,
-              102,
-              100,
               49,
-              97,
-              48,
-              102,
-              48,
-              56,
-              98,
-              48,
-              51,
-              56,
-              98,
-              56,
-              55,
-              56,
+              57,
+              49,
+              52,
               99,
+              48,
               100,
-              99,
-              97,
+              52,
+              49,
+              56,
+              98,
+              56,
+              101,
+              56,
+              100,
+              51,
+              51,
+              101,
+              101,
+              50,
               54,
+              98,
               34,
               44,
               34,
@@ -3058,28 +3066,28 @@
               34,
               54,
               98,
-              48,
-              102,
-              100,
               49,
-              97,
-              48,
-              102,
-              48,
-              56,
-              98,
-              48,
-              51,
-              56,
-              98,
-              56,
-              55,
-              56,
+              57,
+              49,
+              52,
               99,
+              48,
               100,
-              99,
-              97,
+              52,
+              49,
+              56,
+              98,
+              56,
+              101,
+              56,
+              100,
+              51,
+              51,
+              101,
+              101,
               50,
+              54,
+              55,
               34,
               44,
               34,
@@ -3112,20 +3120,20 @@
               50,
               45,
               48,
-              50,
+              57,
               84,
               48,
               56,
               58,
-              48,
-              54,
+              52,
+              51,
               58,
-              53,
-              54,
+              52,
+              52,
               46,
+              56,
               54,
-              52,
-              52,
+              54,
               90,
               34,
               44,
@@ -3151,20 +3159,20 @@
               50,
               45,
               48,
-              50,
+              57,
               84,
               48,
               56,
               58,
-              48,
-              54,
+              52,
+              51,
               58,
-              53,
-              54,
+              52,
+              52,
               46,
+              56,
               54,
-              52,
-              52,
+              54,
               90,
               34,
               125,
@@ -3179,28 +3187,28 @@
               34,
               54,
               98,
-              48,
-              102,
-              100,
               49,
-              97,
-              48,
-              102,
-              48,
-              56,
-              98,
-              48,
-              51,
-              56,
-              98,
-              56,
-              55,
-              56,
+              57,
+              49,
+              52,
               99,
+              48,
               100,
+              52,
+              49,
+              56,
+              98,
+              56,
+              101,
+              56,
+              100,
+              51,
+              51,
+              101,
+              101,
+              50,
+              54,
               99,
-              97,
-              55,
               34,
               44,
               34,
@@ -3519,28 +3527,28 @@
               34,
               54,
               98,
-              48,
-              102,
-              100,
               49,
-              97,
-              48,
-              102,
-              48,
-              56,
-              98,
-              48,
-              51,
-              56,
-              98,
-              56,
-              55,
-              56,
+              57,
+              49,
+              52,
               99,
+              48,
               100,
-              99,
-              97,
+              52,
+              49,
+              56,
+              98,
+              56,
+              101,
+              56,
+              100,
+              51,
+              51,
+              101,
+              101,
               50,
+              54,
+              55,
               34,
               44,
               34,
@@ -3573,20 +3581,20 @@
               50,
               45,
               48,
-              50,
+              57,
               84,
               48,
               56,
               58,
-              48,
-              54,
+              52,
+              51,
               58,
-              53,
-              54,
+              52,
+              52,
               46,
+              56,
               54,
-              52,
-              52,
+              54,
               90,
               34,
               44,
@@ -3612,20 +3620,20 @@
               50,
               45,
               48,
-              50,
+              57,
               84,
               48,
               56,
               58,
-              48,
-              54,
+              52,
+              51,
               58,
-              53,
-              54,
+              52,
+              52,
               46,
+              56,
               54,
-              52,
-              52,
+              54,
               90,
               34,
               125,
@@ -3640,28 +3648,28 @@
               34,
               54,
               98,
-              48,
-              102,
-              100,
               49,
-              97,
-              48,
-              102,
-              48,
-              56,
-              98,
-              48,
-              51,
-              56,
-              98,
-              56,
-              55,
-              56,
+              57,
+              49,
+              52,
               99,
+              48,
               100,
-              99,
-              97,
+              52,
+              49,
               56,
+              98,
+              56,
+              101,
+              56,
+              100,
+              51,
+              51,
+              101,
+              101,
+              50,
+              54,
+              100,
               34,
               44,
               34,
@@ -3992,28 +4000,28 @@
               34,
               54,
               98,
-              48,
-              102,
-              100,
               49,
-              97,
-              48,
-              102,
-              48,
-              56,
-              98,
-              48,
-              51,
-              56,
-              98,
-              56,
-              55,
-              56,
+              57,
+              49,
+              52,
               99,
+              48,
               100,
-              99,
-              97,
+              52,
+              49,
+              56,
+              98,
+              56,
+              101,
+              56,
+              100,
+              51,
+              51,
+              101,
+              101,
               50,
+              54,
+              55,
               34,
               44,
               34,
@@ -4046,20 +4054,20 @@
               50,
               45,
               48,
-              50,
+              57,
               84,
               48,
               56,
               58,
-              48,
-              54,
+              52,
+              51,
               58,
-              53,
-              54,
+              52,
+              52,
               46,
+              56,
               54,
-              52,
-              52,
+              54,
               90,
               34,
               44,
@@ -4085,20 +4093,20 @@
               50,
               45,
               48,
-              50,
+              57,
               84,
               48,
               56,
               58,
-              48,
-              54,
+              52,
+              51,
               58,
-              53,
-              54,
+              52,
+              52,
               46,
+              56,
               54,
-              52,
-              52,
+              54,
               90,
               34,
               125,
@@ -4106,10 +4114,10 @@
             ]
           },
           "cookie": [],
-          "responseTime": 154,
+          "responseTime": 90,
           "responseSize": 2750
         },
-        "id": "e68d1b11-acdb-4aa3-88b2-17b591ca0b4d",
+        "id": "ade92627-7075-4895-8417-9e139dad1e91",
         "assertions": [
           {
             "assertion": "status 200",
@@ -4127,15 +4135,15 @@
       },
       {
         "cursor": {
-          "ref": "add57a6a-6ac2-4587-8f71-cd715a7329b0",
+          "ref": "c2048fed-bd15-462d-ac5d-63a06924377e",
           "length": 20,
           "cycles": 1,
           "position": 2,
           "iteration": 0,
-          "httpRequestId": "05c26d5c-4fba-4e08-a9d8-1418e80802bd"
+          "httpRequestId": "dca73628-68c4-4107-8599-1fe72be49836"
         },
         "item": {
-          "id": "08d0da6c-73ac-46c6-ad04-98d861b7f502",
+          "id": "db79f333-6758-4ab1-9283-e345b53b1c0c",
           "name": "03 Yaklaşan etkinlikler (GET serbest)",
           "request": {
             "url": {
@@ -4156,14 +4164,14 @@
             {
               "listen": "test",
               "script": {
-                "id": "d3c7c088-b21e-4b84-a638-a38cf917f3ef",
+                "id": "3cd7d96d-60da-4039-b36f-9b6ebf7381e8",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"status 200\", () => pm.response.to.have.status(200));",
                   "const list = pm.response.json();",
                   "pm.test(\"liste döndü\", () => pm.expect(list).to.be.an(\"array\"));"
                 ],
-                "_lastExecutionId": "4ff967fe-9a9c-4b20-917d-ddee99ce413e"
+                "_lastExecutionId": "029a861c-2abb-492f-aa6a-4fdbe6a0a78f"
               }
             }
           ]
@@ -4200,7 +4208,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "da2a2e84-dff0-4c5e-b822-a927ea63a34a",
+              "value": "d59ec6cf-0079-4466-bc3b-329402282bb3",
               "system": true
             },
             {
@@ -4222,7 +4230,7 @@
           "method": "GET"
         },
         "response": {
-          "id": "8671748d-cc3e-4727-bbdc-5b14bd996651",
+          "id": "22663574-e05d-45de-b2d9-bdcd99e2fa3c",
           "status": "OK",
           "code": 200,
           "header": [
@@ -4232,7 +4240,11 @@
             },
             {
               "key": "Access-Control-Allow-Origin",
-              "value": "*"
+              "value": "http://localhost:5173"
+            },
+            {
+              "key": "Vary",
+              "value": "Origin"
             },
             {
               "key": "Content-Type",
@@ -4240,15 +4252,15 @@
             },
             {
               "key": "Content-Length",
-              "value": "1383"
+              "value": "935"
             },
             {
               "key": "ETag",
-              "value": "W/\"567-1khgDz/ZQC2ViZ1LgIx4V1T3ewU\""
+              "value": "W/\"3a7-xSsBbUJoKbomb4WWk8PJzaLEnIk\""
             },
             {
               "key": "Date",
-              "value": "Wed, 02 Dec 2026 08:07:27 GMT"
+              "value": "Wed, 09 Dec 2026 08:43:51 GMT"
             },
             {
               "key": "Connection",
@@ -4273,476 +4285,28 @@
               34,
               54,
               98,
-              48,
-              102,
-              100,
               49,
-              97,
-              48,
-              102,
-              48,
-              56,
-              98,
-              48,
-              51,
-              56,
-              98,
-              56,
-              55,
-              56,
-              99,
-              100,
-              99,
-              97,
-              54,
-              34,
-              44,
-              34,
-              116,
-              105,
-              116,
-              108,
-              101,
-              34,
-              58,
-              34,
-              83,
-              105,
-              98,
-              101,
-              114,
-              32,
-              71,
-              195,
-              188,
-              118,
-              101,
-              110,
-              108,
-              105,
-              107,
-              116,
-              101,
-              32,
-              67,
-              84,
-              70,
-              32,
-              118,
-              101,
-              32,
-              83,
-              97,
-              118,
-              117,
-              110,
-              109,
-              97,
-              32,
-              65,
-              116,
-              195,
-              182,
-              108,
-              121,
-              101,
-              115,
-              105,
-              34,
-              44,
-              34,
-              99,
-              97,
-              116,
-              101,
-              103,
-              111,
-              114,
-              121,
-              34,
-              58,
-              34,
-              65,
-              116,
-              195,
-              182,
-              108,
-              121,
-              101,
-              34,
-              44,
-              34,
-              99,
-              97,
-              112,
-              97,
-              99,
-              105,
-              116,
-              121,
-              34,
-              58,
-              51,
-              53,
-              44,
-              34,
-              100,
-              97,
-              116,
-              101,
-              34,
-              58,
-              34,
-              48,
-              56,
-              45,
+              57,
               49,
-              50,
-              45,
-              50,
-              48,
-              50,
-              54,
-              34,
-              44,
-              34,
-              116,
-              105,
-              109,
-              101,
-              34,
-              58,
-              34,
-              49,
-              53,
-              58,
-              48,
-              48,
-              34,
-              44,
-              34,
-              108,
-              111,
-              99,
-              97,
-              116,
-              105,
-              111,
-              110,
-              34,
-              58,
-              34,
-              66,
-              105,
-              108,
-              103,
-              105,
-              115,
-              97,
-              121,
-              97,
-              114,
-              32,
-              77,
-              195,
-              188,
-              104,
-              101,
-              110,
-              100,
-              105,
-              115,
-              108,
-              105,
-              196,
-              159,
-              105,
-              32,
-              65,
-              196,
-              159,
-              32,
-              76,
-              97,
-              98,
-              111,
-              114,
-              97,
-              116,
-              117,
-              118,
-              97,
-              114,
-              196,
-              177,
-              34,
-              44,
-              34,
-              100,
-              101,
-              115,
-              99,
-              114,
-              105,
-              112,
-              116,
-              105,
-              111,
-              110,
-              34,
-              58,
-              34,
-              84,
-              101,
-              109,
-              101,
-              108,
-              32,
-              115,
-              196,
-              177,
-              122,
-              109,
-              97,
-              32,
-              116,
-              101,
-              115,
-              116,
-              108,
-              101,
-              114,
-              105,
-              32,
-              118,
-              101,
-              32,
-              115,
-              97,
-              118,
-              117,
-              110,
-              109,
-              97,
-              32,
-              115,
-              116,
-              114,
-              97,
-              116,
-              101,
-              106,
-              105,
-              108,
-              101,
-              114,
-              105,
-              110,
-              105,
-              110,
-              32,
-              117,
-              121,
-              103,
-              117,
-              108,
-              97,
-              109,
-              97,
-              108,
-              196,
-              177,
-              32,
-              111,
-              108,
-              97,
-              114,
-              97,
-              107,
-              32,
-              105,
-              197,
-              159,
-              108,
-              101,
-              110,
-              101,
-              99,
-              101,
-              196,
-              159,
-              105,
-              32,
-              67,
-              84,
-              70,
-              32,
-              97,
-              116,
-              195,
-              182,
-              108,
-              121,
-              101,
-              115,
-              105,
-              46,
-              34,
-              44,
-              34,
-              111,
-              119,
-              110,
-              101,
-              114,
-              34,
-              58,
-              34,
-              54,
-              98,
-              48,
-              102,
-              100,
-              49,
-              97,
-              48,
-              102,
-              48,
-              56,
-              98,
-              48,
-              51,
-              56,
-              98,
-              56,
-              55,
-              56,
-              99,
-              100,
-              99,
-              97,
-              50,
-              34,
-              44,
-              34,
-              95,
-              95,
-              118,
-              34,
-              58,
-              48,
-              44,
-              34,
-              99,
-              114,
-              101,
-              97,
-              116,
-              101,
-              100,
-              65,
-              116,
-              34,
-              58,
-              34,
-              50,
-              48,
-              50,
-              54,
-              45,
-              49,
-              50,
-              45,
-              48,
-              50,
-              84,
-              48,
-              56,
-              58,
-              48,
-              54,
-              58,
-              53,
-              54,
-              46,
-              54,
               52,
-              52,
-              90,
-              34,
-              44,
-              34,
-              117,
-              112,
+              99,
+              48,
               100,
-              97,
-              116,
+              52,
+              49,
+              56,
+              98,
+              56,
               101,
-              100,
-              65,
-              116,
-              34,
-              58,
-              34,
-              50,
-              48,
-              50,
-              54,
-              45,
-              49,
-              50,
-              45,
-              48,
-              50,
-              84,
-              48,
               56,
-              58,
-              48,
-              54,
-              58,
-              53,
-              54,
-              46,
-              54,
-              52,
-              52,
-              90,
-              34,
-              125,
-              44,
-              123,
-              34,
-              95,
-              105,
               100,
-              34,
-              58,
-              34,
-              54,
-              98,
-              48,
-              102,
-              100,
-              49,
-              97,
-              48,
-              102,
-              48,
-              56,
-              98,
-              48,
               51,
-              56,
-              98,
-              56,
-              55,
-              56,
+              51,
+              101,
+              101,
+              50,
+              54,
               99,
-              100,
-              99,
-              97,
-              55,
               34,
               44,
               34,
@@ -5061,28 +4625,28 @@
               34,
               54,
               98,
-              48,
-              102,
-              100,
               49,
-              97,
-              48,
-              102,
-              48,
-              56,
-              98,
-              48,
-              51,
-              56,
-              98,
-              56,
-              55,
-              56,
+              57,
+              49,
+              52,
               99,
+              48,
               100,
-              99,
-              97,
+              52,
+              49,
+              56,
+              98,
+              56,
+              101,
+              56,
+              100,
+              51,
+              51,
+              101,
+              101,
               50,
+              54,
+              55,
               34,
               44,
               34,
@@ -5115,20 +4679,20 @@
               50,
               45,
               48,
-              50,
+              57,
               84,
               48,
               56,
               58,
-              48,
-              54,
+              52,
+              51,
               58,
-              53,
-              54,
+              52,
+              52,
               46,
+              56,
               54,
-              52,
-              52,
+              54,
               90,
               34,
               44,
@@ -5154,20 +4718,20 @@
               50,
               45,
               48,
-              50,
+              57,
               84,
               48,
               56,
               58,
-              48,
-              54,
+              52,
+              51,
               58,
-              53,
-              54,
+              52,
+              52,
               46,
+              56,
               54,
-              52,
-              52,
+              54,
               90,
               34,
               125,
@@ -5182,28 +4746,28 @@
               34,
               54,
               98,
-              48,
-              102,
-              100,
               49,
-              97,
-              48,
-              102,
-              48,
-              56,
-              98,
-              48,
-              51,
-              56,
-              98,
-              56,
-              55,
-              56,
+              57,
+              49,
+              52,
               99,
+              48,
               100,
-              99,
-              97,
+              52,
+              49,
               56,
+              98,
+              56,
+              101,
+              56,
+              100,
+              51,
+              51,
+              101,
+              101,
+              50,
+              54,
+              100,
               34,
               44,
               34,
@@ -5534,28 +5098,28 @@
               34,
               54,
               98,
-              48,
-              102,
-              100,
               49,
-              97,
-              48,
-              102,
-              48,
-              56,
-              98,
-              48,
-              51,
-              56,
-              98,
-              56,
-              55,
-              56,
+              57,
+              49,
+              52,
               99,
+              48,
               100,
-              99,
-              97,
+              52,
+              49,
+              56,
+              98,
+              56,
+              101,
+              56,
+              100,
+              51,
+              51,
+              101,
+              101,
               50,
+              54,
+              55,
               34,
               44,
               34,
@@ -5588,20 +5152,20 @@
               50,
               45,
               48,
-              50,
+              57,
               84,
               48,
               56,
               58,
-              48,
-              54,
+              52,
+              51,
               58,
-              53,
-              54,
+              52,
+              52,
               46,
+              56,
               54,
-              52,
-              52,
+              54,
               90,
               34,
               44,
@@ -5627,20 +5191,20 @@
               50,
               45,
               48,
-              50,
+              57,
               84,
               48,
               56,
               58,
-              48,
-              54,
+              52,
+              51,
               58,
-              53,
-              54,
+              52,
+              52,
               46,
+              56,
               54,
-              52,
-              52,
+              54,
               90,
               34,
               125,
@@ -5648,10 +5212,10 @@
             ]
           },
           "cookie": [],
-          "responseTime": 99,
-          "responseSize": 1383
+          "responseTime": 74,
+          "responseSize": 935
         },
-        "id": "08d0da6c-73ac-46c6-ad04-98d861b7f502",
+        "id": "db79f333-6758-4ab1-9283-e345b53b1c0c",
         "assertions": [
           {
             "assertion": "status 200",
@@ -5665,15 +5229,15 @@
       },
       {
         "cursor": {
-          "ref": "a1f1c63f-2165-40ce-bbba-a237a1c60e3f",
+          "ref": "c31a3cb3-ac43-494f-9835-835bd8af1a7c",
           "length": 20,
           "cycles": 1,
           "position": 3,
           "iteration": 0,
-          "httpRequestId": "d7ed4972-376a-498f-9866-5d9c710141e6"
+          "httpRequestId": "7b01565f-d016-4414-a8cf-46f126345854"
         },
         "item": {
-          "id": "0a02c786-7d10-4125-916b-13ca86ed7355",
+          "id": "80ce92b1-23ee-42c4-bdda-f4dbd3fe8665",
           "name": "04 Tek etkinlik (GET serbest)",
           "request": {
             "url": {
@@ -5694,13 +5258,13 @@
             {
               "listen": "test",
               "script": {
-                "id": "7b2830b8-6cd8-4972-b8ee-93052d1d1e78",
+                "id": "1feb21a9-c874-42ca-b28d-3d55cf06ebe2",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"status 200\", () => pm.response.to.have.status(200));",
                   "pm.test(\"doğru kayıt\", () => pm.expect(pm.response.json()._id).to.eql(pm.collectionVariables.get(\"eventId\")));"
                 ],
-                "_lastExecutionId": "acdcabd3-92f3-4e83-8362-e4c880ebcb94"
+                "_lastExecutionId": "dd164f3d-1149-4fb4-b321-ef90b3df93ae"
               }
             }
           ]
@@ -5711,7 +5275,7 @@
             "port": "3000",
             "path": [
               "events",
-              "6b0fd1a0f08b038b878cdca3"
+              "6b1914c0d418b8e8d33ee268"
             ],
             "host": [
               "localhost"
@@ -5737,7 +5301,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "6af5c46d-2c55-4730-932c-f196a334e10f",
+              "value": "c4309f4d-125f-4c15-8a4a-6c3865d647ff",
               "system": true
             },
             {
@@ -5759,7 +5323,7 @@
           "method": "GET"
         },
         "response": {
-          "id": "ffa731d3-124e-4eab-8708-c97a7786a7c4",
+          "id": "c9f79512-19d1-4a33-8b98-2ad3f58edc93",
           "status": "OK",
           "code": 200,
           "header": [
@@ -5769,7 +5333,11 @@
             },
             {
               "key": "Access-Control-Allow-Origin",
-              "value": "*"
+              "value": "http://localhost:5173"
+            },
+            {
+              "key": "Vary",
+              "value": "Origin"
             },
             {
               "key": "Content-Type",
@@ -5781,11 +5349,11 @@
             },
             {
               "key": "ETag",
-              "value": "W/\"1cf-NbdZk1te1ieQbjd8QiCzFMzZLvg\""
+              "value": "W/\"1cf-Q3q9rgzZcgp9vLXpxMU19VViUJU\""
             },
             {
               "key": "Date",
-              "value": "Wed, 02 Dec 2026 08:07:27 GMT"
+              "value": "Wed, 09 Dec 2026 08:43:51 GMT"
             },
             {
               "key": "Connection",
@@ -5809,28 +5377,28 @@
               34,
               54,
               98,
-              48,
-              102,
-              100,
               49,
-              97,
-              48,
-              102,
-              48,
-              56,
-              98,
-              48,
-              51,
-              56,
-              98,
-              56,
-              55,
-              56,
+              57,
+              49,
+              52,
               99,
+              48,
               100,
-              99,
-              97,
+              52,
+              49,
+              56,
+              98,
+              56,
+              101,
+              56,
+              100,
               51,
+              51,
+              101,
+              101,
+              50,
+              54,
+              56,
               34,
               44,
               34,
@@ -6152,28 +5720,28 @@
               34,
               54,
               98,
-              48,
-              102,
-              100,
               49,
-              97,
-              48,
-              102,
-              48,
-              56,
-              98,
-              48,
-              51,
-              56,
-              98,
-              56,
-              55,
-              56,
+              57,
+              49,
+              52,
               99,
+              48,
               100,
-              99,
-              97,
+              52,
+              49,
+              56,
+              98,
+              56,
+              101,
+              56,
+              100,
+              51,
+              51,
+              101,
+              101,
               50,
+              54,
+              55,
               34,
               44,
               34,
@@ -6206,20 +5774,20 @@
               50,
               45,
               48,
-              50,
+              57,
               84,
               48,
               56,
               58,
-              48,
-              54,
-              58,
-              53,
-              54,
-              46,
-              54,
               52,
               51,
+              58,
+              52,
+              52,
+              46,
+              56,
+              54,
+              53,
               90,
               34,
               44,
@@ -6245,30 +5813,30 @@
               50,
               45,
               48,
-              50,
+              57,
               84,
               48,
               56,
               58,
-              48,
-              54,
-              58,
-              53,
-              54,
-              46,
-              54,
               52,
               51,
+              58,
+              52,
+              52,
+              46,
+              56,
+              54,
+              53,
               90,
               34,
               125
             ]
           },
           "cookie": [],
-          "responseTime": 106,
+          "responseTime": 84,
           "responseSize": 463
         },
-        "id": "0a02c786-7d10-4125-916b-13ca86ed7355",
+        "id": "80ce92b1-23ee-42c4-bdda-f4dbd3fe8665",
         "assertions": [
           {
             "assertion": "status 200",
@@ -6282,15 +5850,15 @@
       },
       {
         "cursor": {
-          "ref": "46d8c6b9-ec4a-4b5c-be1e-738ba2574732",
+          "ref": "ea1f72ac-3e44-473d-af20-7706c30cca12",
           "length": 20,
           "cycles": 1,
           "position": 4,
           "iteration": 0,
-          "httpRequestId": "464a8a0d-fcda-407c-9dd2-f8794c799a0c"
+          "httpRequestId": "7feb7aa2-1ce7-4cba-967e-69bfd94a4e40"
         },
         "item": {
-          "id": "ec5153b6-d888-4d14-8442-ad01777f6611",
+          "id": "b75a7a06-1859-46a0-940f-e79f7247b951",
           "name": "05 Register eksik alan (400)",
           "request": {
             "url": {
@@ -6321,13 +5889,13 @@
             {
               "listen": "test",
               "script": {
-                "id": "7a3271f3-118c-4892-9fce-676630479130",
+                "id": "5014fb8f-f0e2-4764-bf7c-590edeb237f9",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"status 400\", () => pm.response.to.have.status(400));",
                   "pm.test(\"hata mesajı var\", () => pm.expect(pm.response.json().error.message).to.be.a(\"string\"));"
                 ],
-                "_lastExecutionId": "186c97eb-4148-4684-a554-56cadac4c3b8"
+                "_lastExecutionId": "a7995c42-a227-442d-a87e-1ae0a4f79f3c"
               }
             }
           ]
@@ -6368,7 +5936,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "f50b9213-415f-4252-99d1-93a4778852a8",
+              "value": "6a26a290-6dad-400e-8ca5-ee9d920dd96e",
               "system": true
             },
             {
@@ -6399,7 +5967,7 @@
           }
         },
         "response": {
-          "id": "a5a8ecf0-df57-4ca3-af2d-d5ce8ca9b777",
+          "id": "54922dd6-015b-49ce-a268-86885be98864",
           "status": "Bad Request",
           "code": 400,
           "header": [
@@ -6409,7 +5977,11 @@
             },
             {
               "key": "Access-Control-Allow-Origin",
-              "value": "*"
+              "value": "http://localhost:5173"
+            },
+            {
+              "key": "Vary",
+              "value": "Origin"
             },
             {
               "key": "Content-Type",
@@ -6425,7 +5997,7 @@
             },
             {
               "key": "Date",
-              "value": "Wed, 02 Dec 2026 08:07:27 GMT"
+              "value": "Wed, 09 Dec 2026 08:43:51 GMT"
             },
             {
               "key": "Connection",
@@ -6503,10 +6075,10 @@
             ]
           },
           "cookie": [],
-          "responseTime": 33,
+          "responseTime": 34,
           "responseSize": 61
         },
-        "id": "ec5153b6-d888-4d14-8442-ad01777f6611",
+        "id": "b75a7a06-1859-46a0-940f-e79f7247b951",
         "assertions": [
           {
             "assertion": "status 400",
@@ -6520,15 +6092,15 @@
       },
       {
         "cursor": {
-          "ref": "6ba18aa7-f6cb-4fe7-9031-aa9c9f1c7669",
+          "ref": "12379482-329a-4199-a650-e560907ca4ae",
           "length": 20,
           "cycles": 1,
           "position": 5,
           "iteration": 0,
-          "httpRequestId": "6033d30d-98f4-4218-b9d1-5f6bd9c43462"
+          "httpRequestId": "bc30b81b-1b75-4f02-a2a0-125fb7871078"
         },
         "item": {
-          "id": "0950ef38-e3bb-4f3d-97d6-5f4bf893ad1d",
+          "id": "8f0bc2a0-2818-4b7d-9923-6abff4303c59",
           "name": "06 Register Kullanıcı A (201)",
           "request": {
             "url": {
@@ -6559,7 +6131,7 @@
             {
               "listen": "test",
               "script": {
-                "id": "0383f6d4-ff9f-41ef-b6ce-d2267e4d8b61",
+                "id": "67bc2c7c-7060-4245-99f7-f7992752c3dc",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"status 201\", () => pm.response.to.have.status(201));",
@@ -6567,7 +6139,7 @@
                   "pm.test(\"passwordHash yok\", () => pm.expect(u).to.not.have.property(\"passwordHash\"));",
                   "pm.collectionVariables.set(\"userAId\", u._id);"
                 ],
-                "_lastExecutionId": "5a786198-2f9d-45c0-aa6f-c7d885da2135"
+                "_lastExecutionId": "957c0e59-9523-479d-a6cb-b2ce7e1c2d53"
               }
             }
           ]
@@ -6608,7 +6180,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "9a30add3-5ce5-4470-8aa9-3d995d0b5885",
+              "value": "fd0472c3-b89d-4cf8-b0c9-3e9ae4d9b0b1",
               "system": true
             },
             {
@@ -6639,7 +6211,7 @@
           }
         },
         "response": {
-          "id": "edcf8106-e73e-4c24-89df-e029c03940c2",
+          "id": "797fd093-e093-4cc8-84f1-96e85997b8eb",
           "status": "Created",
           "code": 201,
           "header": [
@@ -6649,7 +6221,11 @@
             },
             {
               "key": "Access-Control-Allow-Origin",
-              "value": "*"
+              "value": "http://localhost:5173"
+            },
+            {
+              "key": "Vary",
+              "value": "Origin"
             },
             {
               "key": "Content-Type",
@@ -6661,11 +6237,11 @@
             },
             {
               "key": "ETag",
-              "value": "W/\"a0-o9VrM0bouhg0FGcQt+B8EfRBnaw\""
+              "value": "W/\"a0-x3hl6zCSowAWjuJ8XuW0Iu7WPw8\""
             },
             {
               "key": "Date",
-              "value": "Wed, 02 Dec 2026 08:07:27 GMT"
+              "value": "Wed, 09 Dec 2026 08:43:51 GMT"
             },
             {
               "key": "Connection",
@@ -6737,28 +6313,28 @@
               34,
               54,
               98,
-              48,
-              102,
-              100,
               49,
-              98,
-              102,
-              100,
-              100,
+              57,
+              49,
+              52,
               99,
-              49,
+              55,
               54,
-              54,
-              50,
-              101,
-              49,
-              57,
-              100,
-              97,
-              57,
-              101,
-              98,
+              52,
+              52,
               56,
+              52,
+              52,
+              54,
+              53,
+              99,
+              98,
+              57,
+              49,
+              53,
+              50,
+              57,
+              49,
               34,
               44,
               34,
@@ -6783,20 +6359,20 @@
               50,
               45,
               48,
-              50,
+              57,
               84,
               48,
               56,
               58,
-              48,
-              55,
-              58,
-              50,
-              55,
-              46,
-              54,
-              49,
               52,
+              51,
+              58,
+              53,
+              49,
+              46,
+              57,
+              48,
+              57,
               90,
               34,
               44,
@@ -6822,30 +6398,30 @@
               50,
               45,
               48,
-              50,
+              57,
               84,
               48,
               56,
               58,
-              48,
-              55,
-              58,
-              50,
-              55,
-              46,
-              54,
-              49,
               52,
+              51,
+              58,
+              53,
+              49,
+              46,
+              57,
+              48,
+              57,
               90,
               34,
               125
             ]
           },
           "cookie": [],
-          "responseTime": 301,
+          "responseTime": 279,
           "responseSize": 160
         },
-        "id": "0950ef38-e3bb-4f3d-97d6-5f4bf893ad1d",
+        "id": "8f0bc2a0-2818-4b7d-9923-6abff4303c59",
         "assertions": [
           {
             "assertion": "status 201",
@@ -6859,15 +6435,15 @@
       },
       {
         "cursor": {
-          "ref": "b7937255-eefa-4dfe-a95a-335357b7d165",
+          "ref": "8eaaaf5e-480f-4b4b-b8ab-c920687c93ed",
           "length": 20,
           "cycles": 1,
           "position": 6,
           "iteration": 0,
-          "httpRequestId": "ae1b09d5-7753-403a-a198-57dbf40b1d43"
+          "httpRequestId": "0749d370-b46e-4b4c-90d9-e886a0686ab7"
         },
         "item": {
-          "id": "1777514e-4fa0-43e5-a8d0-eb62437ddb84",
+          "id": "736840b9-b1a1-401d-a3bc-d7fa7f40277e",
           "name": "07 Register aynı e-posta (409)",
           "request": {
             "url": {
@@ -6898,13 +6474,13 @@
             {
               "listen": "test",
               "script": {
-                "id": "a6944ef2-b15b-4692-a3f7-f1c871f25a31",
+                "id": "16b2d2f3-591c-49c5-82b3-38f94e71c01f",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"status 409\", () => pm.response.to.have.status(409));",
                   "pm.test(\"hata mesajı var\", () => pm.expect(pm.response.json().error.message).to.be.a(\"string\"));"
                 ],
-                "_lastExecutionId": "5972b8c2-016a-4870-b4b5-54e5340a0fa0"
+                "_lastExecutionId": "8259d234-e252-470f-ac1f-d6255a54e474"
               }
             }
           ]
@@ -6945,7 +6521,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "df8100c2-02dc-41a3-b25d-f024cd0612fa",
+              "value": "441153ff-298d-4939-a3b2-62abe4f81e15",
               "system": true
             },
             {
@@ -6976,7 +6552,7 @@
           }
         },
         "response": {
-          "id": "ef67af53-cd31-48ad-b4be-59982e9d1717",
+          "id": "9baa4b2b-f04d-48c4-b5ed-6a7cab47c8ab",
           "status": "Conflict",
           "code": 409,
           "header": [
@@ -6986,7 +6562,11 @@
             },
             {
               "key": "Access-Control-Allow-Origin",
-              "value": "*"
+              "value": "http://localhost:5173"
+            },
+            {
+              "key": "Vary",
+              "value": "Origin"
             },
             {
               "key": "Content-Type",
@@ -7002,7 +6582,7 @@
             },
             {
               "key": "Date",
-              "value": "Wed, 02 Dec 2026 08:07:28 GMT"
+              "value": "Wed, 09 Dec 2026 08:43:52 GMT"
             },
             {
               "key": "Connection",
@@ -7063,10 +6643,10 @@
             ]
           },
           "cookie": [],
-          "responseTime": 254,
+          "responseTime": 70,
           "responseSize": 44
         },
-        "id": "1777514e-4fa0-43e5-a8d0-eb62437ddb84",
+        "id": "736840b9-b1a1-401d-a3bc-d7fa7f40277e",
         "assertions": [
           {
             "assertion": "status 409",
@@ -7080,15 +6660,15 @@
       },
       {
         "cursor": {
-          "ref": "ea06e20c-d8f0-4947-8024-1f41bcb07c67",
+          "ref": "9e474688-3030-4092-870b-a8514db0e3a1",
           "length": 20,
           "cycles": 1,
           "position": 7,
           "iteration": 0,
-          "httpRequestId": "c70e589e-6c65-4200-a605-42a8ba20d3b2"
+          "httpRequestId": "29ff1466-e357-4069-a865-698c237c1b21"
         },
         "item": {
-          "id": "faa35505-b356-4002-a5b4-428c33e92e61",
+          "id": "9a011bb5-cccc-4f34-a7d1-d63c7e788887",
           "name": "08 Register Kullanıcı B (201)",
           "request": {
             "url": {
@@ -7119,7 +6699,7 @@
             {
               "listen": "test",
               "script": {
-                "id": "a9f43225-bd8a-43f3-b8a2-eea6a953c858",
+                "id": "78691d92-e023-4961-975f-e48c57d75450",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"status 201\", () => pm.response.to.have.status(201));",
@@ -7127,7 +6707,7 @@
                   "pm.test(\"passwordHash yok\", () => pm.expect(u).to.not.have.property(\"passwordHash\"));",
                   "pm.collectionVariables.set(\"userBId\", u._id);"
                 ],
-                "_lastExecutionId": "458389f6-ab56-436c-870e-dd0c8c5bf4e4"
+                "_lastExecutionId": "08f61857-9234-4c0a-a8f8-36f8a0ea9aa6"
               }
             }
           ]
@@ -7168,7 +6748,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "8756da41-bcad-4896-b8a3-47e2143a6fce",
+              "value": "9f947940-8071-443e-9b56-7c0d0cff4bcf",
               "system": true
             },
             {
@@ -7199,7 +6779,7 @@
           }
         },
         "response": {
-          "id": "de3f22ea-9d81-4ab7-b0fc-13f2a9741f13",
+          "id": "047267c6-1c1c-42ce-8082-aa6a4d033e24",
           "status": "Created",
           "code": 201,
           "header": [
@@ -7209,7 +6789,11 @@
             },
             {
               "key": "Access-Control-Allow-Origin",
-              "value": "*"
+              "value": "http://localhost:5173"
+            },
+            {
+              "key": "Vary",
+              "value": "Origin"
             },
             {
               "key": "Content-Type",
@@ -7221,11 +6805,11 @@
             },
             {
               "key": "ETag",
-              "value": "W/\"a0-Jw1SAImsRVgb1fwSoR42hIAauk8\""
+              "value": "W/\"a0-yg5rJomtm/BQvCnRLOxmHdcVmRE\""
             },
             {
               "key": "Date",
-              "value": "Wed, 02 Dec 2026 08:07:28 GMT"
+              "value": "Wed, 09 Dec 2026 08:43:52 GMT"
             },
             {
               "key": "Connection",
@@ -7297,28 +6881,28 @@
               34,
               54,
               98,
-              48,
-              102,
-              100,
-              49,
-              99,
-              48,
-              100,
-              100,
-              99,
-              49,
-              54,
-              54,
-              50,
-              101,
               49,
               57,
-              100,
-              97,
-              57,
-              101,
+              49,
+              52,
+              99,
+              56,
+              54,
+              52,
+              52,
+              56,
+              52,
+              52,
+              54,
+              53,
+              99,
               98,
               57,
+              49,
+              53,
+              50,
+              57,
+              50,
               34,
               44,
               34,
@@ -7343,20 +6927,20 @@
               50,
               45,
               48,
-              50,
+              57,
               84,
               48,
               56,
               58,
-              48,
-              55,
+              52,
+              51,
               58,
+              53,
               50,
-              56,
               46,
-              51,
-              50,
-              51,
+              52,
+              49,
+              53,
               90,
               34,
               44,
@@ -7382,30 +6966,30 @@
               50,
               45,
               48,
-              50,
+              57,
               84,
               48,
               56,
               58,
-              48,
-              55,
+              52,
+              51,
               58,
+              53,
               50,
-              56,
               46,
-              51,
-              50,
-              51,
+              52,
+              49,
+              53,
               90,
               34,
               125
             ]
           },
           "cookie": [],
-          "responseTime": 276,
+          "responseTime": 252,
           "responseSize": 160
         },
-        "id": "faa35505-b356-4002-a5b4-428c33e92e61",
+        "id": "9a011bb5-cccc-4f34-a7d1-d63c7e788887",
         "assertions": [
           {
             "assertion": "status 201",
@@ -7419,15 +7003,15 @@
       },
       {
         "cursor": {
-          "ref": "db9811c1-c65d-45ca-952e-7bf2dd1dc969",
+          "ref": "867b2b08-b4b7-40be-a81b-37d1c27db006",
           "length": 20,
           "cycles": 1,
           "position": 8,
           "iteration": 0,
-          "httpRequestId": "f962d077-077b-44bc-8df7-7999ca4a72d4"
+          "httpRequestId": "73d27dea-9de8-42f7-98f9-5e5fc16c46e4"
         },
         "item": {
-          "id": "2db2744b-380a-4a4f-af77-e3b2f1a4140b",
+          "id": "b853d1c6-7add-441f-9dd4-b74977fdba11",
           "name": "09 Login yanlış parola (401)",
           "request": {
             "url": {
@@ -7458,13 +7042,13 @@
             {
               "listen": "test",
               "script": {
-                "id": "aba93f74-5a82-4cc1-83fe-fadd905596c3",
+                "id": "4059d6b9-111d-4a30-a832-1b14aeb40542",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"status 401\", () => pm.response.to.have.status(401));",
                   "pm.test(\"hata mesajı var\", () => pm.expect(pm.response.json().error.message).to.be.a(\"string\"));"
                 ],
-                "_lastExecutionId": "84ae432f-4f4c-40a9-907b-80adfb456878"
+                "_lastExecutionId": "f9c82eb2-6163-46df-9e2b-c223c65657cf"
               }
             }
           ]
@@ -7505,7 +7089,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "fdbe05df-b94e-466c-86d2-b0dab222836d",
+              "value": "cbd58a02-e327-4113-978c-4c9a58edb271",
               "system": true
             },
             {
@@ -7536,7 +7120,7 @@
           }
         },
         "response": {
-          "id": "8bb7dc81-deac-4721-a377-a11923d1f8ed",
+          "id": "53eda69b-a560-48ff-8167-9bd26a10b0c1",
           "status": "Unauthorized",
           "code": 401,
           "header": [
@@ -7546,7 +7130,11 @@
             },
             {
               "key": "Access-Control-Allow-Origin",
-              "value": "*"
+              "value": "http://localhost:5173"
+            },
+            {
+              "key": "Vary",
+              "value": "Origin"
             },
             {
               "key": "Content-Type",
@@ -7562,7 +7150,7 @@
             },
             {
               "key": "Date",
-              "value": "Wed, 02 Dec 2026 08:07:28 GMT"
+              "value": "Wed, 09 Dec 2026 08:43:52 GMT"
             },
             {
               "key": "Connection",
@@ -7628,10 +7216,10 @@
             ]
           },
           "cookie": [],
-          "responseTime": 246,
+          "responseTime": 161,
           "responseSize": 49
         },
-        "id": "2db2744b-380a-4a4f-af77-e3b2f1a4140b",
+        "id": "b853d1c6-7add-441f-9dd4-b74977fdba11",
         "assertions": [
           {
             "assertion": "status 401",
@@ -7645,15 +7233,15 @@
       },
       {
         "cursor": {
-          "ref": "c22a2cff-73bd-419b-bd2d-f65df02c39b6",
+          "ref": "f3754e9d-550b-4471-9b40-ceb664114e1b",
           "length": 20,
           "cycles": 1,
           "position": 9,
           "iteration": 0,
-          "httpRequestId": "b4d67b98-73b1-4bfb-8b93-8ba4bd029eb4"
+          "httpRequestId": "c3643e68-cc84-4eda-9f1b-b87dc1369280"
         },
         "item": {
-          "id": "7f1a9089-ba66-4e5d-a692-3990cd527e26",
+          "id": "17882735-5cea-41b4-b5ca-e3c02994ca89",
           "name": "10 Login Kullanıcı A (200)",
           "request": {
             "url": {
@@ -7684,7 +7272,7 @@
             {
               "listen": "test",
               "script": {
-                "id": "74908bbf-6f4e-4ea4-82da-a016b44637fa",
+                "id": "9e47468e-bb1f-4a19-950f-0cf2474a05a5",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"status 200\", () => pm.response.to.have.status(200));",
@@ -7693,7 +7281,7 @@
                   "pm.test(\"passwordHash yok\", () => pm.expect(b.user).to.not.have.property(\"passwordHash\"));",
                   "pm.collectionVariables.set(\"tokenA\", b.token);"
                 ],
-                "_lastExecutionId": "bb287a23-d5bd-4ea6-9586-faae10ce8b0b"
+                "_lastExecutionId": "3481d599-51a7-4544-bd07-328d8c54cce6"
               }
             }
           ]
@@ -7734,7 +7322,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "f9122221-4dfc-41ef-a8f2-c8103966e7e6",
+              "value": "922b9223-424b-4879-8824-a6ffa201ad16",
               "system": true
             },
             {
@@ -7765,7 +7353,7 @@
           }
         },
         "response": {
-          "id": "f01ea58b-45f6-4279-9c04-31eb4499e2d2",
+          "id": "2902af1a-f290-449e-8474-d0ea549e5f1a",
           "status": "OK",
           "code": 200,
           "header": [
@@ -7775,7 +7363,11 @@
             },
             {
               "key": "Access-Control-Allow-Origin",
-              "value": "*"
+              "value": "http://localhost:5173"
+            },
+            {
+              "key": "Vary",
+              "value": "Origin"
             },
             {
               "key": "Content-Type",
@@ -7787,11 +7379,11 @@
             },
             {
               "key": "ETag",
-              "value": "W/\"160-hpI1VU9VIqk8rH9fkKjKle4OeEk\""
+              "value": "W/\"160-AfvsT7mMKY98sPvJ907OA2ufpQk\""
             },
             {
               "key": "Date",
-              "value": "Wed, 02 Dec 2026 08:07:29 GMT"
+              "value": "Wed, 09 Dec 2026 08:43:52 GMT"
             },
             {
               "key": "Connection",
@@ -7866,35 +7458,35 @@
               50,
               89,
               106,
-              66,
-              109,
-              90,
-              68,
-              70,
-              105,
-              90,
-              109,
-              82,
-              107,
-              89,
-              122,
               69,
-              50,
-              78,
-              106,
-              74,
-              108,
+              53,
               77,
               84,
-              108,
-              107,
-              89,
-              84,
-              108,
-              108,
-              89,
+              82,
               106,
+              78,
+              122,
+              89,
+              48,
+              78,
+              68,
               103,
+              48,
+              78,
+              68,
+              89,
+              49,
+              89,
+              50,
+              73,
+              53,
+              77,
+              84,
+              85,
+              121,
+              79,
+              84,
+              69,
               105,
               76,
               67,
@@ -7911,14 +7503,14 @@
               79,
               84,
               89,
-              120,
-              79,
-              84,
-              103,
               52,
-              78,
+              77,
               68,
-              107,
+              85,
+              52,
+              77,
+              122,
+              73,
               115,
               73,
               109,
@@ -7934,59 +7526,59 @@
               53,
               78,
               106,
-              73,
+              103,
               119,
-              77,
-              106,
-              81,
-              48,
               79,
-              88,
+              84,
+              81,
+              122,
+              77,
+              110,
               48,
               46,
-              81,
-              72,
-              78,
-              57,
-              45,
-              82,
-              111,
-              80,
-              69,
-              95,
-              98,
-              45,
-              100,
-              70,
-              116,
-              120,
+              55,
+              55,
+              114,
+              68,
               79,
-              118,
-              103,
-              49,
+              66,
+              100,
+              56,
+              81,
+              122,
+              78,
               101,
-              114,
-              107,
-              116,
-              49,
-              97,
-              119,
+              95,
               108,
-              50,
-              106,
-              50,
-              114,
-              115,
-              84,
-              67,
+              66,
+              76,
+              82,
+              66,
+              68,
+              88,
               107,
-              74,
-              83,
-              102,
               65,
-              107,
               115,
-              89,
+              49,
+              56,
+              67,
+              86,
+              71,
+              111,
+              121,
+              72,
+              53,
+              52,
+              100,
+              104,
+              98,
+              88,
+              51,
+              113,
+              86,
+              54,
+              111,
+              73,
               34,
               44,
               34,
@@ -8006,28 +7598,28 @@
               34,
               54,
               98,
-              48,
-              102,
-              100,
               49,
-              98,
-              102,
-              100,
-              100,
+              57,
+              49,
+              52,
               99,
-              49,
+              55,
               54,
-              54,
-              50,
-              101,
-              49,
-              57,
-              100,
-              97,
-              57,
-              101,
-              98,
+              52,
+              52,
               56,
+              52,
+              52,
+              54,
+              53,
+              99,
+              98,
+              57,
+              49,
+              53,
+              50,
+              57,
+              49,
               34,
               44,
               34,
@@ -8100,20 +7692,20 @@
               50,
               45,
               48,
-              50,
+              57,
               84,
               48,
               56,
               58,
-              48,
-              55,
-              58,
-              50,
-              55,
-              46,
-              54,
-              49,
               52,
+              51,
+              58,
+              53,
+              49,
+              46,
+              57,
+              48,
+              57,
               90,
               34,
               44,
@@ -8139,20 +7731,20 @@
               50,
               45,
               48,
-              50,
+              57,
               84,
               48,
               56,
               58,
-              48,
-              55,
-              58,
-              50,
-              55,
-              46,
-              54,
-              49,
               52,
+              51,
+              58,
+              53,
+              49,
+              46,
+              57,
+              48,
+              57,
               90,
               34,
               125,
@@ -8160,10 +7752,10 @@
             ]
           },
           "cookie": [],
-          "responseTime": 235,
+          "responseTime": 162,
           "responseSize": 352
         },
-        "id": "7f1a9089-ba66-4e5d-a692-3990cd527e26",
+        "id": "17882735-5cea-41b4-b5ca-e3c02994ca89",
         "assertions": [
           {
             "assertion": "status 200",
@@ -8181,15 +7773,15 @@
       },
       {
         "cursor": {
-          "ref": "fe808206-ed27-4689-8f9b-4efac945ce64",
+          "ref": "237a4b32-a9b9-4e79-b724-fbe006096edc",
           "length": 20,
           "cycles": 1,
           "position": 10,
           "iteration": 0,
-          "httpRequestId": "be96f5bf-7f88-49ad-bc15-d12803b5100b"
+          "httpRequestId": "20f775e4-90a6-4436-8ad7-d610d0f5fbb5"
         },
         "item": {
-          "id": "6e84bbd5-3c16-4035-bb20-ada73df95912",
+          "id": "b46e9e9e-ae48-45d7-8579-b85e673a3f37",
           "name": "11 Login Kullanıcı B (200)",
           "request": {
             "url": {
@@ -8220,7 +7812,7 @@
             {
               "listen": "test",
               "script": {
-                "id": "9c82ffc0-9422-403c-a699-0572c3992503",
+                "id": "a54df345-cb9d-4a11-9a6b-8a5d97a24cf7",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"status 200\", () => pm.response.to.have.status(200));",
@@ -8228,7 +7820,7 @@
                   "pm.test(\"token var\", () => pm.expect(b.token).to.be.a(\"string\"));",
                   "pm.collectionVariables.set(\"tokenB\", b.token);"
                 ],
-                "_lastExecutionId": "5c214271-6a69-4e7d-b2e7-9da3bc8713f1"
+                "_lastExecutionId": "9fb482ad-d2e2-42cb-bf70-aa42a2c5dcab"
               }
             }
           ]
@@ -8269,7 +7861,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "09075967-9041-43e4-b476-0d11a3fea38e",
+              "value": "251e29e2-e6b7-4fcd-b3c3-f376e72a0d85",
               "system": true
             },
             {
@@ -8300,7 +7892,7 @@
           }
         },
         "response": {
-          "id": "f5399875-8ef6-4142-8540-c9b0b1ddead1",
+          "id": "02a86163-8af5-47f3-912e-538497048b1b",
           "status": "OK",
           "code": 200,
           "header": [
@@ -8310,7 +7902,11 @@
             },
             {
               "key": "Access-Control-Allow-Origin",
-              "value": "*"
+              "value": "http://localhost:5173"
+            },
+            {
+              "key": "Vary",
+              "value": "Origin"
             },
             {
               "key": "Content-Type",
@@ -8322,11 +7918,11 @@
             },
             {
               "key": "ETag",
-              "value": "W/\"160-U4GVM+logvSfN+gRs533cSkE/FI\""
+              "value": "W/\"160-CTw0kIAX6vwDMt5bj/xTpklXi0M\""
             },
             {
               "key": "Date",
-              "value": "Wed, 02 Dec 2026 08:07:29 GMT"
+              "value": "Wed, 09 Dec 2026 08:43:53 GMT"
             },
             {
               "key": "Connection",
@@ -8401,35 +7997,35 @@
               50,
               89,
               106,
-              66,
-              109,
-              90,
-              68,
-              70,
-              106,
-              77,
-              71,
-              82,
-              107,
-              89,
-              122,
               69,
-              50,
-              78,
-              106,
-              74,
-              108,
+              53,
               77,
               84,
-              108,
-              107,
-              89,
-              84,
-              108,
-              108,
-              89,
+              82,
               106,
-              107,
+              79,
+              68,
+              89,
+              48,
+              78,
+              68,
+              103,
+              48,
+              78,
+              68,
+              89,
+              49,
+              89,
+              50,
+              73,
+              53,
+              77,
+              84,
+              85,
+              121,
+              79,
+              84,
+              73,
               105,
               76,
               67,
@@ -8446,14 +8042,14 @@
               79,
               84,
               89,
-              120,
-              79,
-              84,
-              103,
               52,
-              78,
+              77,
               68,
-              107,
+              85,
+              52,
+              77,
+              122,
+              77,
               115,
               73,
               109,
@@ -8469,59 +8065,59 @@
               53,
               78,
               106,
-              73,
+              103,
               119,
-              77,
-              106,
-              81,
-              48,
               79,
-              88,
+              84,
+              81,
+              122,
+              77,
+              51,
               48,
               46,
-              52,
-              45,
-              82,
-              72,
+              51,
+              68,
+              105,
               75,
-              77,
-              81,
-              50,
-              84,
-              118,
-              86,
-              104,
-              119,
-              70,
-              99,
-              117,
-              90,
-              48,
-              117,
-              86,
-              99,
-              67,
-              48,
-              107,
-              65,
-              98,
-              78,
-              52,
-              54,
-              106,
-              54,
+              66,
+              75,
               113,
-              75,
+              83,
+              73,
               56,
-              115,
-              54,
-              75,
-              102,
-              90,
-              52,
-              90,
+              101,
+              76,
+              76,
+              110,
+              103,
               95,
-              52,
+              102,
+              70,
+              50,
+              106,
+              74,
+              101,
+              112,
+              108,
+              102,
+              74,
+              104,
+              70,
+              72,
+              54,
+              90,
+              82,
+              69,
+              50,
+              117,
+              75,
+              51,
+              105,
+              100,
+              70,
+              86,
+              121,
+              65,
               34,
               44,
               34,
@@ -8541,28 +8137,28 @@
               34,
               54,
               98,
-              48,
-              102,
-              100,
-              49,
-              99,
-              48,
-              100,
-              100,
-              99,
-              49,
-              54,
-              54,
-              50,
-              101,
               49,
               57,
-              100,
-              97,
-              57,
-              101,
+              49,
+              52,
+              99,
+              56,
+              54,
+              52,
+              52,
+              56,
+              52,
+              52,
+              54,
+              53,
+              99,
               98,
               57,
+              49,
+              53,
+              50,
+              57,
+              50,
               34,
               44,
               34,
@@ -8635,20 +8231,20 @@
               50,
               45,
               48,
-              50,
+              57,
               84,
               48,
               56,
               58,
-              48,
-              55,
+              52,
+              51,
               58,
+              53,
               50,
-              56,
               46,
-              51,
-              50,
-              51,
+              52,
+              49,
+              53,
               90,
               34,
               44,
@@ -8674,20 +8270,20 @@
               50,
               45,
               48,
-              50,
+              57,
               84,
               48,
               56,
               58,
-              48,
-              55,
+              52,
+              51,
               58,
+              53,
               50,
-              56,
               46,
-              51,
-              50,
-              51,
+              52,
+              49,
+              53,
               90,
               34,
               125,
@@ -8695,10 +8291,10 @@
             ]
           },
           "cookie": [],
-          "responseTime": 226,
+          "responseTime": 169,
           "responseSize": 352
         },
-        "id": "6e84bbd5-3c16-4035-bb20-ada73df95912",
+        "id": "b46e9e9e-ae48-45d7-8579-b85e673a3f37",
         "assertions": [
           {
             "assertion": "status 200",
@@ -8712,15 +8308,15 @@
       },
       {
         "cursor": {
-          "ref": "aecebaf9-50f9-4b52-93d0-5bae259b85e8",
+          "ref": "1e983e98-d467-46bc-b25b-35a4538e70ee",
           "length": 20,
           "cycles": 1,
           "position": 11,
           "iteration": 0,
-          "httpRequestId": "9593f2fd-4651-44ad-a700-a50d9a3f1bb4"
+          "httpRequestId": "1b1a2302-53ae-4788-b1e5-d5327701beb0"
         },
         "item": {
-          "id": "8ee78244-383f-4a60-804c-8ee48bc27b34",
+          "id": "927a42ef-cfd0-4443-8da6-c915254d9218",
           "name": "12 Me tokensız (401)",
           "request": {
             "url": {
@@ -8741,12 +8337,12 @@
             {
               "listen": "test",
               "script": {
-                "id": "9d92a871-11b5-422b-9dae-a313b07d4452",
+                "id": "bb8bd095-891a-4e7f-bf69-d1d2b36d0bd4",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"status 401\", () => pm.response.to.have.status(401));"
                 ],
-                "_lastExecutionId": "a23dceb7-040f-40e9-b3c0-81552b2762a5"
+                "_lastExecutionId": "536fb476-a15b-4b02-919c-232f3256f8d8"
               }
             }
           ]
@@ -8783,7 +8379,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "d9d80677-0d09-4aa7-9422-1cec07f65e82",
+              "value": "4e0a335e-6c38-41ce-be3c-c2cf923b59fb",
               "system": true
             },
             {
@@ -8805,7 +8401,7 @@
           "method": "GET"
         },
         "response": {
-          "id": "8696dc35-ce2e-4b22-b1e1-4ec1c2c38059",
+          "id": "46cc0365-8daf-4b08-9d53-f9b08bb95012",
           "status": "Unauthorized",
           "code": 401,
           "header": [
@@ -8815,7 +8411,11 @@
             },
             {
               "key": "Access-Control-Allow-Origin",
-              "value": "*"
+              "value": "http://localhost:5173"
+            },
+            {
+              "key": "Vary",
+              "value": "Origin"
             },
             {
               "key": "Content-Type",
@@ -8831,7 +8431,7 @@
             },
             {
               "key": "Date",
-              "value": "Wed, 02 Dec 2026 08:07:29 GMT"
+              "value": "Wed, 09 Dec 2026 08:43:53 GMT"
             },
             {
               "key": "Connection",
@@ -8884,10 +8484,10 @@
             ]
           },
           "cookie": [],
-          "responseTime": 3,
+          "responseTime": 7,
           "responseSize": 36
         },
-        "id": "8ee78244-383f-4a60-804c-8ee48bc27b34",
+        "id": "927a42ef-cfd0-4443-8da6-c915254d9218",
         "assertions": [
           {
             "assertion": "status 401",
@@ -8897,15 +8497,15 @@
       },
       {
         "cursor": {
-          "ref": "1e85e53f-93ad-4519-8ee1-0011a9b54b85",
+          "ref": "5c9a5a05-6760-4b99-860b-ed40d43b1d00",
           "length": 20,
           "cycles": 1,
           "position": 12,
           "iteration": 0,
-          "httpRequestId": "efcf0f29-e563-4ce8-9dbe-e2e73a6897b1"
+          "httpRequestId": "da097ffc-fa3e-44aa-b71e-3781b6452160"
         },
         "item": {
-          "id": "cc4e2e34-2c70-4d27-880e-fdf7f649160e",
+          "id": "010d6f12-c110-429a-ae0d-1d605d4f0dc5",
           "name": "13 Me bozuk token (401)",
           "request": {
             "url": {
@@ -8936,12 +8536,12 @@
             {
               "listen": "test",
               "script": {
-                "id": "148909d2-063e-4ccb-8563-2c5b2bc005f5",
+                "id": "6aff4e65-86da-4e0c-ba54-a84ebc65c96b",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"status 401\", () => pm.response.to.have.status(401));"
                 ],
-                "_lastExecutionId": "584d924f-c4b4-47a1-9799-7699bd291af9"
+                "_lastExecutionId": "09add3ec-459e-457b-9677-bd7602d86175"
               }
             }
           ]
@@ -8963,7 +8563,7 @@
           "header": [
             {
               "key": "Authorization",
-              "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjBmZDFiZmRkYzE2NjJlMTlkYTllYjgiLCJpYXQiOjE3OTYxOTg4NDksImV4cCI6MTc5NjIwMjQ0OX0.QHN9-RoPE_b-dFtxOvg1erkt1awl2j2rsTCkJSfAksYbozuk",
+              "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjE5MTRjNzY0NDg0NDY1Y2I5MTUyOTEiLCJpYXQiOjE3OTY4MDU4MzIsImV4cCI6MTc5NjgwOTQzMn0.77rDOBd8QzNe_lBLRBDXkAs18CVGoyH54dhbX3qV6oIbozuk",
               "system": true
             },
             {
@@ -8983,7 +8583,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "9dded1d9-25b1-48eb-aaf7-f6db64580cfe",
+              "value": "6c807c0d-9649-43e3-bfcc-2e3ffb9bc09b",
               "system": true
             },
             {
@@ -9008,14 +8608,14 @@
             "bearer": [
               {
                 "type": "string",
-                "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjBmZDFiZmRkYzE2NjJlMTlkYTllYjgiLCJpYXQiOjE3OTYxOTg4NDksImV4cCI6MTc5NjIwMjQ0OX0.QHN9-RoPE_b-dFtxOvg1erkt1awl2j2rsTCkJSfAksYbozuk",
+                "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjE5MTRjNzY0NDg0NDY1Y2I5MTUyOTEiLCJpYXQiOjE3OTY4MDU4MzIsImV4cCI6MTc5NjgwOTQzMn0.77rDOBd8QzNe_lBLRBDXkAs18CVGoyH54dhbX3qV6oIbozuk",
                 "key": "token"
               }
             ]
           }
         },
         "response": {
-          "id": "a85c063a-20e5-4d18-8298-9b86cc09a6df",
+          "id": "3fccc867-926a-419b-b39d-52965307fbf9",
           "status": "Unauthorized",
           "code": 401,
           "header": [
@@ -9025,7 +8625,11 @@
             },
             {
               "key": "Access-Control-Allow-Origin",
-              "value": "*"
+              "value": "http://localhost:5173"
+            },
+            {
+              "key": "Vary",
+              "value": "Origin"
             },
             {
               "key": "Content-Type",
@@ -9041,7 +8645,7 @@
             },
             {
               "key": "Date",
-              "value": "Wed, 02 Dec 2026 08:07:29 GMT"
+              "value": "Wed, 09 Dec 2026 08:43:53 GMT"
             },
             {
               "key": "Connection",
@@ -9106,10 +8710,10 @@
             ]
           },
           "cookie": [],
-          "responseTime": 4,
+          "responseTime": 6,
           "responseSize": 48
         },
-        "id": "cc4e2e34-2c70-4d27-880e-fdf7f649160e",
+        "id": "010d6f12-c110-429a-ae0d-1d605d4f0dc5",
         "assertions": [
           {
             "assertion": "status 401",
@@ -9119,15 +8723,15 @@
       },
       {
         "cursor": {
-          "ref": "3df42cd7-bec9-48f9-b443-804a06fbcef6",
+          "ref": "3e58518b-fe41-4803-83e9-15a591e6b137",
           "length": 20,
           "cycles": 1,
           "position": 13,
           "iteration": 0,
-          "httpRequestId": "52bc6e1a-7a9b-4ef5-a295-64ab4d722671"
+          "httpRequestId": "d4f4dbe0-192a-4657-ae7a-ab762d884a98"
         },
         "item": {
-          "id": "931931e3-59b1-479a-91bf-30dec5b2b96d",
+          "id": "0500e054-0e14-468c-bd90-c689048e2dee",
           "name": "14 Me geçerli token (200)",
           "request": {
             "url": {
@@ -9158,7 +8762,7 @@
             {
               "listen": "test",
               "script": {
-                "id": "4e99ea6e-3156-4199-bf35-1720f5d05ffc",
+                "id": "93b74b4c-80ff-498e-93cc-43440dba6fd8",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"status 200\", () => pm.response.to.have.status(200));",
@@ -9166,7 +8770,7 @@
                   "pm.test(\"doğru kullanıcı\", () => pm.expect(u._id).to.eql(pm.collectionVariables.get(\"userAId\")));",
                   "pm.test(\"passwordHash yok\", () => pm.expect(u).to.not.have.property(\"passwordHash\"));"
                 ],
-                "_lastExecutionId": "04f2217e-a360-42d8-89c7-d24176578d02"
+                "_lastExecutionId": "b979ec2c-521b-4aa8-b4d3-b464a004b921"
               }
             }
           ]
@@ -9188,7 +8792,7 @@
           "header": [
             {
               "key": "Authorization",
-              "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjBmZDFiZmRkYzE2NjJlMTlkYTllYjgiLCJpYXQiOjE3OTYxOTg4NDksImV4cCI6MTc5NjIwMjQ0OX0.QHN9-RoPE_b-dFtxOvg1erkt1awl2j2rsTCkJSfAksY",
+              "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjE5MTRjNzY0NDg0NDY1Y2I5MTUyOTEiLCJpYXQiOjE3OTY4MDU4MzIsImV4cCI6MTc5NjgwOTQzMn0.77rDOBd8QzNe_lBLRBDXkAs18CVGoyH54dhbX3qV6oI",
               "system": true
             },
             {
@@ -9208,7 +8812,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "844b5ddb-735f-403d-b915-3f33253671da",
+              "value": "ba456418-903e-4290-b3a3-c04ccedb0d6f",
               "system": true
             },
             {
@@ -9233,14 +8837,14 @@
             "bearer": [
               {
                 "type": "string",
-                "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjBmZDFiZmRkYzE2NjJlMTlkYTllYjgiLCJpYXQiOjE3OTYxOTg4NDksImV4cCI6MTc5NjIwMjQ0OX0.QHN9-RoPE_b-dFtxOvg1erkt1awl2j2rsTCkJSfAksY",
+                "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjE5MTRjNzY0NDg0NDY1Y2I5MTUyOTEiLCJpYXQiOjE3OTY4MDU4MzIsImV4cCI6MTc5NjgwOTQzMn0.77rDOBd8QzNe_lBLRBDXkAs18CVGoyH54dhbX3qV6oI",
                 "key": "token"
               }
             ]
           }
         },
         "response": {
-          "id": "5fbdc2e9-c018-4571-b285-77c89e91fbec",
+          "id": "e6fc1008-ad0c-4563-a3b7-702ebd18c3e1",
           "status": "OK",
           "code": 200,
           "header": [
@@ -9250,7 +8854,11 @@
             },
             {
               "key": "Access-Control-Allow-Origin",
-              "value": "*"
+              "value": "http://localhost:5173"
+            },
+            {
+              "key": "Vary",
+              "value": "Origin"
             },
             {
               "key": "Content-Type",
@@ -9262,11 +8870,11 @@
             },
             {
               "key": "ETag",
-              "value": "W/\"a0-z3B/JmzFEgzjIzHjNrDLuIjdxWg\""
+              "value": "W/\"a0-NzgFSXPkQbstcVWAyLGFK8mRVLU\""
             },
             {
               "key": "Date",
-              "value": "Wed, 02 Dec 2026 08:07:29 GMT"
+              "value": "Wed, 09 Dec 2026 08:43:53 GMT"
             },
             {
               "key": "Connection",
@@ -9290,28 +8898,28 @@
               34,
               54,
               98,
-              48,
-              102,
-              100,
               49,
-              98,
-              102,
-              100,
-              100,
+              57,
+              49,
+              52,
               99,
-              49,
+              55,
               54,
-              54,
-              50,
-              101,
-              49,
-              57,
-              100,
-              97,
-              57,
-              101,
-              98,
+              52,
+              52,
               56,
+              52,
+              52,
+              54,
+              53,
+              99,
+              98,
+              57,
+              49,
+              53,
+              50,
+              57,
+              49,
               34,
               44,
               34,
@@ -9384,20 +8992,20 @@
               50,
               45,
               48,
-              50,
+              57,
               84,
               48,
               56,
               58,
-              48,
-              55,
-              58,
-              50,
-              55,
-              46,
-              54,
-              49,
               52,
+              51,
+              58,
+              53,
+              49,
+              46,
+              57,
+              48,
+              57,
               90,
               34,
               44,
@@ -9423,30 +9031,30 @@
               50,
               45,
               48,
-              50,
+              57,
               84,
               48,
               56,
               58,
-              48,
-              55,
-              58,
-              50,
-              55,
-              46,
-              54,
-              49,
               52,
+              51,
+              58,
+              53,
+              49,
+              46,
+              57,
+              48,
+              57,
               90,
               34,
               125
             ]
           },
           "cookie": [],
-          "responseTime": 95,
+          "responseTime": 82,
           "responseSize": 160
         },
-        "id": "931931e3-59b1-479a-91bf-30dec5b2b96d",
+        "id": "0500e054-0e14-468c-bd90-c689048e2dee",
         "assertions": [
           {
             "assertion": "status 200",
@@ -9464,15 +9072,15 @@
       },
       {
         "cursor": {
-          "ref": "f913c69c-8503-42d3-9149-764ee525f8cc",
+          "ref": "c086e2a3-c405-4345-9c80-fb18cafacf18",
           "length": 20,
           "cycles": 1,
           "position": 14,
           "iteration": 0,
-          "httpRequestId": "4d40dc15-0a3f-4ba9-8ee4-80198c608c14"
+          "httpRequestId": "1601b88d-6a38-48a8-8be4-48ae01ee2c8b"
         },
         "item": {
-          "id": "abc12acc-1c20-4fe1-8d57-b0499a9dbfec",
+          "id": "8eb84a2a-0be1-4162-ba03-22dcb07134ba",
           "name": "15 Etkinlik oluştur tokensız (401)",
           "request": {
             "url": {
@@ -9502,12 +9110,12 @@
             {
               "listen": "test",
               "script": {
-                "id": "cbdf174f-3357-4be9-a4d1-545bd3c53bf0",
+                "id": "d886445c-42c7-4844-9641-941ee219d2d0",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"status 401\", () => pm.response.to.have.status(401));"
                 ],
-                "_lastExecutionId": "1e6c44e4-8413-4c42-b966-b43d6bef9a81"
+                "_lastExecutionId": "b89e62e0-3e41-4343-a7a0-8c8436ba9d7b"
               }
             }
           ]
@@ -9547,7 +9155,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "273c4352-aa45-41e7-9b8c-fa1e6d231e05",
+              "value": "a1d25584-ea45-4484-94fd-294dbdfeb15d",
               "system": true
             },
             {
@@ -9578,7 +9186,7 @@
           }
         },
         "response": {
-          "id": "3584610f-f5d2-4cfe-b18b-95f96a84ec9e",
+          "id": "2ecf58a8-cd8a-412c-8b0e-60192cbe7517",
           "status": "Unauthorized",
           "code": 401,
           "header": [
@@ -9588,7 +9196,11 @@
             },
             {
               "key": "Access-Control-Allow-Origin",
-              "value": "*"
+              "value": "http://localhost:5173"
+            },
+            {
+              "key": "Vary",
+              "value": "Origin"
             },
             {
               "key": "Content-Type",
@@ -9604,7 +9216,7 @@
             },
             {
               "key": "Date",
-              "value": "Wed, 02 Dec 2026 08:07:29 GMT"
+              "value": "Wed, 09 Dec 2026 08:43:53 GMT"
             },
             {
               "key": "Connection",
@@ -9657,10 +9269,10 @@
             ]
           },
           "cookie": [],
-          "responseTime": 5,
+          "responseTime": 7,
           "responseSize": 36
         },
-        "id": "abc12acc-1c20-4fe1-8d57-b0499a9dbfec",
+        "id": "8eb84a2a-0be1-4162-ba03-22dcb07134ba",
         "assertions": [
           {
             "assertion": "status 401",
@@ -9670,15 +9282,15 @@
       },
       {
         "cursor": {
-          "ref": "e2c91592-6cd6-434d-957c-2cd34468e02f",
+          "ref": "590a7746-d3b8-4f01-9461-b0e28cfc2efe",
           "length": 20,
           "cycles": 1,
           "position": 15,
           "iteration": 0,
-          "httpRequestId": "b077b77d-9771-497d-9055-445d1c0fce45"
+          "httpRequestId": "800dbed2-2f62-4721-bf4c-ed2fcc2cf68a"
         },
         "item": {
-          "id": "63db359b-7d78-4179-bdb8-90ec1cf4d5ea",
+          "id": "83a19d31-ae5f-45c0-82d3-cb06810b528a",
           "name": "16 Etkinlik oluştur A ile (201, sahte owner yoksayılır)",
           "request": {
             "url": {
@@ -9718,7 +9330,7 @@
             {
               "listen": "test",
               "script": {
-                "id": "2d2d47b7-e900-4397-a4a4-0d133b7e8577",
+                "id": "99dbc8da-0466-494e-9793-de96e7d4cd7e",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"status 201\", () => pm.response.to.have.status(201));",
@@ -9726,7 +9338,7 @@
                   "pm.test(\"owner token sahibi A\", () => pm.expect(e.owner).to.eql(pm.collectionVariables.get(\"userAId\")));",
                   "pm.collectionVariables.set(\"newEventId\", e._id);"
                 ],
-                "_lastExecutionId": "8ebf688c-1d6e-4046-82da-26bb0aae626d"
+                "_lastExecutionId": "6d38bec1-8d2f-4f61-a83b-49b5c9aeedc5"
               }
             }
           ]
@@ -9751,7 +9363,7 @@
             },
             {
               "key": "Authorization",
-              "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjBmZDFiZmRkYzE2NjJlMTlkYTllYjgiLCJpYXQiOjE3OTYxOTg4NDksImV4cCI6MTc5NjIwMjQ0OX0.QHN9-RoPE_b-dFtxOvg1erkt1awl2j2rsTCkJSfAksY",
+              "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjE5MTRjNzY0NDg0NDY1Y2I5MTUyOTEiLCJpYXQiOjE3OTY4MDU4MzIsImV4cCI6MTc5NjgwOTQzMn0.77rDOBd8QzNe_lBLRBDXkAs18CVGoyH54dhbX3qV6oI",
               "system": true
             },
             {
@@ -9771,7 +9383,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "0725ce1a-bb6e-435d-b05e-a465c9319dfe",
+              "value": "c2497b69-0d9d-464a-9a30-e176a9d8714b",
               "system": true
             },
             {
@@ -9798,21 +9410,21 @@
           "method": "POST",
           "body": {
             "mode": "raw",
-            "raw": "{\n  \"title\": \"JWT Yetki Atölyesi\",\n  \"category\": \"Atölye\",\n  \"date\": \"22-12-2026\",\n  \"capacity\": 35,\n  \"owner\": \"6b0fd1c0ddc1662e19da9eb9\"\n}"
+            "raw": "{\n  \"title\": \"JWT Yetki Atölyesi\",\n  \"category\": \"Atölye\",\n  \"date\": \"22-12-2026\",\n  \"capacity\": 35,\n  \"owner\": \"6b1914c864484465cb915292\"\n}"
           },
           "auth": {
             "type": "bearer",
             "bearer": [
               {
                 "type": "string",
-                "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjBmZDFiZmRkYzE2NjJlMTlkYTllYjgiLCJpYXQiOjE3OTYxOTg4NDksImV4cCI6MTc5NjIwMjQ0OX0.QHN9-RoPE_b-dFtxOvg1erkt1awl2j2rsTCkJSfAksY",
+                "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjE5MTRjNzY0NDg0NDY1Y2I5MTUyOTEiLCJpYXQiOjE3OTY4MDU4MzIsImV4cCI6MTc5NjgwOTQzMn0.77rDOBd8QzNe_lBLRBDXkAs18CVGoyH54dhbX3qV6oI",
                 "key": "token"
               }
             ]
           }
         },
         "response": {
-          "id": "4d22ffdc-bf7b-4dc4-8355-5af5aaa3515d",
+          "id": "a7e89165-209e-434e-b021-8616308b0b61",
           "status": "Created",
           "code": 201,
           "header": [
@@ -9822,7 +9434,11 @@
             },
             {
               "key": "Access-Control-Allow-Origin",
-              "value": "*"
+              "value": "http://localhost:5173"
+            },
+            {
+              "key": "Vary",
+              "value": "Origin"
             },
             {
               "key": "Content-Type",
@@ -9834,11 +9450,11 @@
             },
             {
               "key": "ETag",
-              "value": "W/\"119-suDzSQQ6rbjE00r0qOm35336cx8\""
+              "value": "W/\"119-MKQ6pOC1bQ8q4Q7UxNlbzyUPlWI\""
             },
             {
               "key": "Date",
-              "value": "Wed, 02 Dec 2026 08:07:30 GMT"
+              "value": "Wed, 09 Dec 2026 08:43:53 GMT"
             },
             {
               "key": "Connection",
@@ -9990,28 +9606,28 @@
               34,
               54,
               98,
-              48,
-              102,
-              100,
               49,
-              98,
-              102,
-              100,
-              100,
+              57,
+              49,
+              52,
               99,
-              49,
+              55,
               54,
-              54,
-              50,
-              101,
-              49,
-              57,
-              100,
-              97,
-              57,
-              101,
-              98,
+              52,
+              52,
               56,
+              52,
+              52,
+              54,
+              53,
+              99,
+              98,
+              57,
+              49,
+              53,
+              50,
+              57,
+              49,
               34,
               44,
               34,
@@ -10023,28 +9639,28 @@
               34,
               54,
               98,
-              48,
-              102,
-              100,
-              49,
-              99,
-              49,
-              100,
-              100,
-              99,
-              49,
-              54,
-              54,
-              50,
-              101,
               49,
               57,
-              100,
-              97,
+              49,
+              52,
+              99,
               57,
-              101,
+              54,
+              52,
+              52,
+              56,
+              52,
+              52,
+              54,
+              53,
+              99,
               98,
-              97,
+              57,
+              49,
+              53,
+              50,
+              57,
+              51,
               34,
               44,
               34,
@@ -10069,20 +9685,20 @@
               50,
               45,
               48,
-              50,
+              57,
               84,
               48,
               56,
               58,
-              48,
-              55,
-              58,
-              50,
-              57,
-              46,
-              57,
               52,
               51,
+              58,
+              53,
+              51,
+              46,
+              55,
+              51,
+              50,
               90,
               34,
               44,
@@ -10108,20 +9724,20 @@
               50,
               45,
               48,
-              50,
+              57,
               84,
               48,
               56,
               58,
-              48,
-              55,
-              58,
-              50,
-              57,
-              46,
-              57,
               52,
               51,
+              58,
+              53,
+              51,
+              46,
+              55,
+              51,
+              50,
               90,
               34,
               44,
@@ -10136,10 +9752,10 @@
             ]
           },
           "cookie": [],
-          "responseTime": 121,
+          "responseTime": 74,
           "responseSize": 281
         },
-        "id": "63db359b-7d78-4179-bdb8-90ec1cf4d5ea",
+        "id": "83a19d31-ae5f-45c0-82d3-cb06810b528a",
         "assertions": [
           {
             "assertion": "status 201",
@@ -10153,15 +9769,15 @@
       },
       {
         "cursor": {
-          "ref": "08fca55d-b98c-4201-af71-a43dcd5eaf6a",
+          "ref": "9c30af0f-ae85-4af5-b1a2-41bee907419e",
           "length": 20,
           "cycles": 1,
           "position": 16,
           "iteration": 0,
-          "httpRequestId": "473fee69-130e-4833-8f8b-4c8ac831c7fb"
+          "httpRequestId": "bebc19b5-2acd-424f-a12e-216ec9b32f8c"
         },
         "item": {
-          "id": "94cf804b-0952-49d3-8e8f-0a0b1dc08f81",
+          "id": "badc1294-6fd0-4291-b64b-21a1e84d25b9",
           "name": "17 Başkasının etkinliğini güncelle B ile (403)",
           "request": {
             "url": {
@@ -10202,12 +9818,12 @@
             {
               "listen": "test",
               "script": {
-                "id": "e4dd4b73-f3af-4078-9dd3-bea5a1ecf40c",
+                "id": "56c8f81a-cd99-46d2-b801-636cc0e00f10",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"status 403\", () => pm.response.to.have.status(403));"
                 ],
-                "_lastExecutionId": "a61ad93b-8023-454c-af4b-dcb428a35477"
+                "_lastExecutionId": "77dad199-1643-4387-990f-b3366e00da13"
               }
             }
           ]
@@ -10218,7 +9834,7 @@
             "port": "3000",
             "path": [
               "events",
-              "6b0fd1c1ddc1662e19da9eba"
+              "6b1914c964484465cb915293"
             ],
             "host": [
               "localhost"
@@ -10233,7 +9849,7 @@
             },
             {
               "key": "Authorization",
-              "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjBmZDFjMGRkYzE2NjJlMTlkYTllYjkiLCJpYXQiOjE3OTYxOTg4NDksImV4cCI6MTc5NjIwMjQ0OX0.4-RHKMQ2TvVhwFcuZ0uVcC0kAbN46j6qK8s6KfZ4Z_4",
+              "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjE5MTRjODY0NDg0NDY1Y2I5MTUyOTIiLCJpYXQiOjE3OTY4MDU4MzMsImV4cCI6MTc5NjgwOTQzM30.3DiKBKqSI8eLLng_fF2jJeplfJhFH6ZRE2uK3idFVyA",
               "system": true
             },
             {
@@ -10253,7 +9869,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "745a0d06-adc9-4175-8cc0-4aae535b5558",
+              "value": "224ca936-0998-4ff2-ba8f-1f24784c14ae",
               "system": true
             },
             {
@@ -10287,14 +9903,14 @@
             "bearer": [
               {
                 "type": "string",
-                "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjBmZDFjMGRkYzE2NjJlMTlkYTllYjkiLCJpYXQiOjE3OTYxOTg4NDksImV4cCI6MTc5NjIwMjQ0OX0.4-RHKMQ2TvVhwFcuZ0uVcC0kAbN46j6qK8s6KfZ4Z_4",
+                "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjE5MTRjODY0NDg0NDY1Y2I5MTUyOTIiLCJpYXQiOjE3OTY4MDU4MzMsImV4cCI6MTc5NjgwOTQzM30.3DiKBKqSI8eLLng_fF2jJeplfJhFH6ZRE2uK3idFVyA",
                 "key": "token"
               }
             ]
           }
         },
         "response": {
-          "id": "65942276-3eb8-4f73-88be-c7a491ccf769",
+          "id": "ff12a5d9-03fc-4b12-95c4-bce80b1979bc",
           "status": "Forbidden",
           "code": 403,
           "header": [
@@ -10304,7 +9920,11 @@
             },
             {
               "key": "Access-Control-Allow-Origin",
-              "value": "*"
+              "value": "http://localhost:5173"
+            },
+            {
+              "key": "Vary",
+              "value": "Origin"
             },
             {
               "key": "Content-Type",
@@ -10320,7 +9940,7 @@
             },
             {
               "key": "Date",
-              "value": "Wed, 02 Dec 2026 08:07:30 GMT"
+              "value": "Wed, 09 Dec 2026 08:43:53 GMT"
             },
             {
               "key": "Connection",
@@ -10397,10 +10017,10 @@
             ]
           },
           "cookie": [],
-          "responseTime": 116,
+          "responseTime": 70,
           "responseSize": 60
         },
-        "id": "94cf804b-0952-49d3-8e8f-0a0b1dc08f81",
+        "id": "badc1294-6fd0-4291-b64b-21a1e84d25b9",
         "assertions": [
           {
             "assertion": "status 403",
@@ -10410,15 +10030,15 @@
       },
       {
         "cursor": {
-          "ref": "bfccb5cc-7993-48c9-8204-bda3e8408555",
+          "ref": "a2ccaf79-49d0-4ae1-b6ab-088ed66c9eec",
           "length": 20,
           "cycles": 1,
           "position": 17,
           "iteration": 0,
-          "httpRequestId": "ea00eb33-d170-434c-a396-1fb986c5eab7"
+          "httpRequestId": "246dd31b-6462-45e3-86dd-6d70820366b4"
         },
         "item": {
-          "id": "3d382c7b-2dc7-46e1-9d39-dd942672e766",
+          "id": "282171a4-e116-48c4-afd6-ebc8cb7f6c2a",
           "name": "18 Başkasının etkinliğini sil B ile (403)",
           "request": {
             "url": {
@@ -10449,12 +10069,12 @@
             {
               "listen": "test",
               "script": {
-                "id": "c926eb8c-a8d1-4045-bda5-581562a22d32",
+                "id": "b3ed1e9e-4176-47df-b1c3-fb44d6c1a190",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"status 403\", () => pm.response.to.have.status(403));"
                 ],
-                "_lastExecutionId": "4ca7757c-1420-40bb-8963-28e7772c2039"
+                "_lastExecutionId": "efdeba99-f3ce-4ef4-9b0f-86608d2d8e96"
               }
             }
           ]
@@ -10465,7 +10085,7 @@
             "port": "3000",
             "path": [
               "events",
-              "6b0fd1c1ddc1662e19da9eba"
+              "6b1914c964484465cb915293"
             ],
             "host": [
               "localhost"
@@ -10476,7 +10096,7 @@
           "header": [
             {
               "key": "Authorization",
-              "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjBmZDFjMGRkYzE2NjJlMTlkYTllYjkiLCJpYXQiOjE3OTYxOTg4NDksImV4cCI6MTc5NjIwMjQ0OX0.4-RHKMQ2TvVhwFcuZ0uVcC0kAbN46j6qK8s6KfZ4Z_4",
+              "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjE5MTRjODY0NDg0NDY1Y2I5MTUyOTIiLCJpYXQiOjE3OTY4MDU4MzMsImV4cCI6MTc5NjgwOTQzM30.3DiKBKqSI8eLLng_fF2jJeplfJhFH6ZRE2uK3idFVyA",
               "system": true
             },
             {
@@ -10496,7 +10116,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "5edcf21e-7086-4b69-aa87-4fe87d9e6fe2",
+              "value": "36134da9-9b89-4c1a-897c-c4f27e662918",
               "system": true
             },
             {
@@ -10521,14 +10141,14 @@
             "bearer": [
               {
                 "type": "string",
-                "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjBmZDFjMGRkYzE2NjJlMTlkYTllYjkiLCJpYXQiOjE3OTYxOTg4NDksImV4cCI6MTc5NjIwMjQ0OX0.4-RHKMQ2TvVhwFcuZ0uVcC0kAbN46j6qK8s6KfZ4Z_4",
+                "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjE5MTRjODY0NDg0NDY1Y2I5MTUyOTIiLCJpYXQiOjE3OTY4MDU4MzMsImV4cCI6MTc5NjgwOTQzM30.3DiKBKqSI8eLLng_fF2jJeplfJhFH6ZRE2uK3idFVyA",
                 "key": "token"
               }
             ]
           }
         },
         "response": {
-          "id": "907d069f-383e-4ef9-87e6-7b23193f66dd",
+          "id": "a691f7a6-c8fc-4011-b533-f1e43e2d9722",
           "status": "Forbidden",
           "code": 403,
           "header": [
@@ -10538,7 +10158,11 @@
             },
             {
               "key": "Access-Control-Allow-Origin",
-              "value": "*"
+              "value": "http://localhost:5173"
+            },
+            {
+              "key": "Vary",
+              "value": "Origin"
             },
             {
               "key": "Content-Type",
@@ -10554,7 +10178,7 @@
             },
             {
               "key": "Date",
-              "value": "Wed, 02 Dec 2026 08:07:30 GMT"
+              "value": "Wed, 09 Dec 2026 08:43:54 GMT"
             },
             {
               "key": "Connection",
@@ -10631,10 +10255,10 @@
             ]
           },
           "cookie": [],
-          "responseTime": 141,
+          "responseTime": 69,
           "responseSize": 60
         },
-        "id": "3d382c7b-2dc7-46e1-9d39-dd942672e766",
+        "id": "282171a4-e116-48c4-afd6-ebc8cb7f6c2a",
         "assertions": [
           {
             "assertion": "status 403",
@@ -10644,15 +10268,15 @@
       },
       {
         "cursor": {
-          "ref": "2b3c79ba-6fb2-43b9-9c2a-e3e6ee2bc649",
+          "ref": "d32c8bbc-054c-499e-8811-3ff9f2f919ed",
           "length": 20,
           "cycles": 1,
           "position": 18,
           "iteration": 0,
-          "httpRequestId": "9223ec25-4161-4f31-b69a-26c605a7870c"
+          "httpRequestId": "9776f0c6-b213-4c90-bfe0-bb68607a8ad2"
         },
         "item": {
-          "id": "8470e289-9ce8-4be3-83d3-f9c366164022",
+          "id": "c11d474d-f1a7-46b3-a38e-4c6563c39d82",
           "name": "19 Kendi etkinliğini güncelle A ile (200)",
           "request": {
             "url": {
@@ -10693,13 +10317,13 @@
             {
               "listen": "test",
               "script": {
-                "id": "bd7b5785-d480-453c-826b-4abad20bee1d",
+                "id": "d64c006c-2d77-4d91-88ef-63c7d6b3f24c",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"status 200\", () => pm.response.to.have.status(200));",
                   "pm.test(\"capacity 55\", () => pm.expect(pm.response.json().capacity).to.eql(55));"
                 ],
-                "_lastExecutionId": "c8e50d6f-b5dc-4730-a4a0-f6f7b2577e94"
+                "_lastExecutionId": "8b5524c4-d9c7-4e12-be86-bf9d6c5b29f6"
               }
             }
           ]
@@ -10710,7 +10334,7 @@
             "port": "3000",
             "path": [
               "events",
-              "6b0fd1c1ddc1662e19da9eba"
+              "6b1914c964484465cb915293"
             ],
             "host": [
               "localhost"
@@ -10725,7 +10349,7 @@
             },
             {
               "key": "Authorization",
-              "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjBmZDFiZmRkYzE2NjJlMTlkYTllYjgiLCJpYXQiOjE3OTYxOTg4NDksImV4cCI6MTc5NjIwMjQ0OX0.QHN9-RoPE_b-dFtxOvg1erkt1awl2j2rsTCkJSfAksY",
+              "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjE5MTRjNzY0NDg0NDY1Y2I5MTUyOTEiLCJpYXQiOjE3OTY4MDU4MzIsImV4cCI6MTc5NjgwOTQzMn0.77rDOBd8QzNe_lBLRBDXkAs18CVGoyH54dhbX3qV6oI",
               "system": true
             },
             {
@@ -10745,7 +10369,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "eeac3bf1-8cd7-4560-9c9d-57a269aa471e",
+              "value": "ee9c095a-f605-45f0-9362-f2d968abd4c7",
               "system": true
             },
             {
@@ -10779,14 +10403,14 @@
             "bearer": [
               {
                 "type": "string",
-                "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjBmZDFiZmRkYzE2NjJlMTlkYTllYjgiLCJpYXQiOjE3OTYxOTg4NDksImV4cCI6MTc5NjIwMjQ0OX0.QHN9-RoPE_b-dFtxOvg1erkt1awl2j2rsTCkJSfAksY",
+                "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjE5MTRjNzY0NDg0NDY1Y2I5MTUyOTEiLCJpYXQiOjE3OTY4MDU4MzIsImV4cCI6MTc5NjgwOTQzMn0.77rDOBd8QzNe_lBLRBDXkAs18CVGoyH54dhbX3qV6oI",
                 "key": "token"
               }
             ]
           }
         },
         "response": {
-          "id": "1a062f26-e626-4761-b918-628d7e0bacb5",
+          "id": "35e1e89f-3668-4c44-b3b7-790a897193e8",
           "status": "OK",
           "code": 200,
           "header": [
@@ -10796,7 +10420,11 @@
             },
             {
               "key": "Access-Control-Allow-Origin",
-              "value": "*"
+              "value": "http://localhost:5173"
+            },
+            {
+              "key": "Vary",
+              "value": "Origin"
             },
             {
               "key": "Content-Type",
@@ -10808,11 +10436,11 @@
             },
             {
               "key": "ETag",
-              "value": "W/\"119-5rG93nI/unuBFiOmRT/EtT6w+aA\""
+              "value": "W/\"119-QL7D+rdaBTao4z/ZH0ZyScJ/XDE\""
             },
             {
               "key": "Date",
-              "value": "Wed, 02 Dec 2026 08:07:30 GMT"
+              "value": "Wed, 09 Dec 2026 08:43:54 GMT"
             },
             {
               "key": "Connection",
@@ -10836,28 +10464,28 @@
               34,
               54,
               98,
-              48,
-              102,
-              100,
-              49,
-              99,
-              49,
-              100,
-              100,
-              99,
-              49,
-              54,
-              54,
-              50,
-              101,
               49,
               57,
-              100,
-              97,
+              49,
+              52,
+              99,
               57,
-              101,
+              54,
+              52,
+              52,
+              56,
+              52,
+              52,
+              54,
+              53,
+              99,
               98,
-              97,
+              57,
+              49,
+              53,
+              50,
+              57,
+              51,
               34,
               44,
               34,
@@ -10997,28 +10625,28 @@
               34,
               54,
               98,
-              48,
-              102,
-              100,
               49,
-              98,
-              102,
-              100,
-              100,
+              57,
+              49,
+              52,
               99,
-              49,
+              55,
               54,
-              54,
-              50,
-              101,
-              49,
-              57,
-              100,
-              97,
-              57,
-              101,
-              98,
+              52,
+              52,
               56,
+              52,
+              52,
+              54,
+              53,
+              99,
+              98,
+              57,
+              49,
+              53,
+              50,
+              57,
+              49,
               34,
               44,
               34,
@@ -11043,20 +10671,20 @@
               50,
               45,
               48,
-              50,
+              57,
               84,
               48,
               56,
               58,
-              48,
-              55,
-              58,
-              50,
-              57,
-              46,
-              57,
               52,
               51,
+              58,
+              53,
+              51,
+              46,
+              55,
+              51,
+              50,
               90,
               34,
               44,
@@ -11082,20 +10710,20 @@
               50,
               45,
               48,
-              50,
+              57,
               84,
               48,
               56,
               58,
-              48,
-              55,
-              58,
+              52,
               51,
-              48,
+              58,
+              53,
+              52,
               46,
-              54,
-              54,
-              48,
+              50,
+              51,
+              53,
               90,
               34,
               44,
@@ -11110,10 +10738,10 @@
             ]
           },
           "cookie": [],
-          "responseTime": 225,
+          "responseTime": 145,
           "responseSize": 281
         },
-        "id": "8470e289-9ce8-4be3-83d3-f9c366164022",
+        "id": "c11d474d-f1a7-46b3-a38e-4c6563c39d82",
         "assertions": [
           {
             "assertion": "status 200",
@@ -11127,15 +10755,15 @@
       },
       {
         "cursor": {
-          "ref": "04a97fa0-f2c9-40af-8938-995b989da89c",
+          "ref": "49a4eb2e-751d-498c-85ce-db2b48e0b9d6",
           "length": 20,
           "cycles": 1,
           "position": 19,
           "iteration": 0,
-          "httpRequestId": "6332eeff-9cab-4b33-b567-455b6a94ea83"
+          "httpRequestId": "01b93478-ebc9-457d-aa35-ea1189271325"
         },
         "item": {
-          "id": "a7628733-4853-4ece-b6eb-47c4bb1ff5e0",
+          "id": "1a6dcc05-e051-4cb9-8049-7fc622679e3a",
           "name": "20 Kendi etkinliğini sil A ile (204)",
           "request": {
             "url": {
@@ -11166,13 +10794,13 @@
             {
               "listen": "test",
               "script": {
-                "id": "0a0d5a74-60aa-42bc-bdee-a53073306738",
+                "id": "3a3832c4-a844-4771-90c5-5df8ebbcd719",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"status 204\", () => pm.response.to.have.status(204));",
                   "pm.test(\"gövde boş\", () => pm.expect(pm.response.text()).to.eql(\"\"));"
                 ],
-                "_lastExecutionId": "4b3a136d-1212-431a-83b2-230583e7388c"
+                "_lastExecutionId": "49f47db3-7f1a-4226-a28d-2b03da18aadb"
               }
             }
           ]
@@ -11183,7 +10811,7 @@
             "port": "3000",
             "path": [
               "events",
-              "6b0fd1c1ddc1662e19da9eba"
+              "6b1914c964484465cb915293"
             ],
             "host": [
               "localhost"
@@ -11194,7 +10822,7 @@
           "header": [
             {
               "key": "Authorization",
-              "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjBmZDFiZmRkYzE2NjJlMTlkYTllYjgiLCJpYXQiOjE3OTYxOTg4NDksImV4cCI6MTc5NjIwMjQ0OX0.QHN9-RoPE_b-dFtxOvg1erkt1awl2j2rsTCkJSfAksY",
+              "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjE5MTRjNzY0NDg0NDY1Y2I5MTUyOTEiLCJpYXQiOjE3OTY4MDU4MzIsImV4cCI6MTc5NjgwOTQzMn0.77rDOBd8QzNe_lBLRBDXkAs18CVGoyH54dhbX3qV6oI",
               "system": true
             },
             {
@@ -11214,7 +10842,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "05fa983f-775d-4108-8bff-b4bfa19a5807",
+              "value": "0fa8a064-149c-45e9-a9c6-fcc61b65c2e7",
               "system": true
             },
             {
@@ -11239,14 +10867,14 @@
             "bearer": [
               {
                 "type": "string",
-                "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjBmZDFiZmRkYzE2NjJlMTlkYTllYjgiLCJpYXQiOjE3OTYxOTg4NDksImV4cCI6MTc5NjIwMjQ0OX0.QHN9-RoPE_b-dFtxOvg1erkt1awl2j2rsTCkJSfAksY",
+                "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjE5MTRjNzY0NDg0NDY1Y2I5MTUyOTEiLCJpYXQiOjE3OTY4MDU4MzIsImV4cCI6MTc5NjgwOTQzMn0.77rDOBd8QzNe_lBLRBDXkAs18CVGoyH54dhbX3qV6oI",
                 "key": "token"
               }
             ]
           }
         },
         "response": {
-          "id": "4c2161e1-b4aa-414e-8a9b-a2dc7316d953",
+          "id": "2b93e47b-adb7-4598-a728-c29e17ee5012",
           "status": "No Content",
           "code": 204,
           "header": [
@@ -11256,11 +10884,15 @@
             },
             {
               "key": "Access-Control-Allow-Origin",
-              "value": "*"
+              "value": "http://localhost:5173"
+            },
+            {
+              "key": "Vary",
+              "value": "Origin"
             },
             {
               "key": "Date",
-              "value": "Wed, 02 Dec 2026 08:07:31 GMT"
+              "value": "Wed, 09 Dec 2026 08:43:54 GMT"
             },
             {
               "key": "Connection",
@@ -11276,10 +10908,10 @@
             "data": []
           },
           "cookie": [],
-          "responseTime": 180,
+          "responseTime": 139,
           "responseSize": 0
         },
-        "id": "a7628733-4853-4ece-b6eb-47c4bb1ff5e0",
+        "id": "1a6dcc05-e051-4cb9-8049-7fc622679e3a",
         "assertions": [
           {
             "assertion": "status 204",
@@ -11293,7 +10925,7 @@
       }
     ],
     "transfers": {
-      "responseTotal": 6808
+      "responseTotal": 6360
     },
     "failures": [],
     "error": null

@@ -1,6 +1,6 @@
-# Kampüs Etkinlikleri - Backend (Sprint 10: Kayıt, Giriş, JWT ve Sahiplik)
+# Kampüs Etkinlikleri - Backend (Sprint 11: Full-Stack & CORS)
 
-Express, Mongoose, bcryptjs ve JWT ile geliştirilmiş kimlik doğrulama ve yetkilendirme destekli REST API sunucusu.
+Express, Mongoose, bcryptjs ve JWT ile geliştirilmiş REST API sunucusu.
 
 ## Çalıştırma Komutları
 
@@ -20,8 +20,9 @@ Sunucu varsayılan olarak `http://localhost:3000` adresinde çalışır.
 - `MONGODB_URI`: MongoDB bağlantı adresi
 - `JWT_SECRET`: Token imzalamak için uzun rastgele gizli anahtar (zorunlu; tanımlı değilse sunucu başlamaz)
 - `JWT_EXPIRES_IN`: Token geçerlilik süresi (Varsayılan: `1h`)
+- `CORS_ORIGIN`: İzin verilen frontend adresi (Varsayılan: `http://localhost:5173`)
 
-> **Güvenlik Uyarısı:** `.env` dosyası ve gerçek `JWT_SECRET` / `MONGODB_URI` değerleri kesinlikle git deposuna eklenmez.
+> **Güvenlik Uyarısı:** `.env` dosyası ve gerçek gizli değerler kesinlikle git deposuna eklenmez.
 
 ## REST Sözleşmesi
 
