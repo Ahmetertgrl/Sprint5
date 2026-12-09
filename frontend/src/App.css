@@ -118,8 +118,13 @@ article.kart h2 {
   text-align: center;
 }
 
-.buton:hover {
+.buton:hover:not(:disabled) {
   opacity: 0.9;
+}
+
+.buton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed !important;
 }
 
 .buton-sil {
@@ -180,6 +185,12 @@ textarea[aria-invalid="true"] {
   background-color: #f0fdf4;
   color: #166534;
   border: 1px solid #bbf7d0;
+}
+
+.mesaj-hata {
+  background-color: #fef2f2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
 }
 
 /* Tablo (Adım 11 & 13) */

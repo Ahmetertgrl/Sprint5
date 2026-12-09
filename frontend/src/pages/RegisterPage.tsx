@@ -1,5 +1,8 @@
 import { useState, type FormEvent } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import axios from "axios";
+import { getErrorMessage } from "../api/client";
+import { useAuth } from "../context/AuthContext";
 
 interface RegisterErrors {
   name?: string;
@@ -14,12 +17,17 @@ export default function RegisterPage() {
   const [password, setPassword] = useState("");
   const [password2, setPassword2] = useState("");
   const [errors, setErrors] = useState<RegisterErrors>({});
-  const [sent, setSent] = useState(false);
+  const [apiError, setApiError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
 
-  function handleSubmit(e: FormEvent) {
+  const { register } = useAuth();
+  const navigate = useNavigate();
+
+  async function handleSubmit(e: FormEvent) {
     e.preventDefault();
-    const found: RegisterErrors = {};
+    setApiError("");
 
+    const found: RegisterErrors = {};
     if (name.trim().length < 3) {
       found.name = "En az 3 karakter olmalı.";
     }
@@ -34,16 +42,30 @@ export default function RegisterPage() {
     }
 
     setErrors(found);
-    setSent(Object.keys(found).length === 0);
+    if (Object.keys(found).length > 0) return;
+
+    setSubmitting(true);
+    try {
+      await register(name, email, password);
+      navigate("/admin");
+    } catch (err) {
+      if (axios.isAxiosError(err) && err.response?.status === 409) {
+        setApiError("Bu e-posta zaten kayıtlı.");
+      } else {
+        setApiError(getErrorMessage(err));
+      }
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   return (
     <section style={{ maxWidth: "450px" }}>
       <h2 className="bolum-baslik" style={{ marginBottom: "1rem" }}>Kayıt Ol</h2>
 
-      {sent && (
-        <p className="mesaj mesaj-basari" style={{ marginBottom: "1rem" }}>
-          Kayıt başarılı (demo).
+      {apiError && (
+        <p className="mesaj mesaj-hata" role="alert" style={{ marginBottom: "1rem" }}>
+          {apiError}
         </p>
       )}
 
@@ -52,6 +74,7 @@ export default function RegisterPage() {
           <label htmlFor="reg-name" style={{ display: "block", marginBottom: "0.25rem" }}>Ad Soyad</label>
           <input
             id="reg-name"
+            name="name"
             type="text"
             value={name}
             onChange={(e) => setName(e.target.value)}
@@ -65,6 +88,7 @@ export default function RegisterPage() {
           <label htmlFor="reg-email" style={{ display: "block", marginBottom: "0.25rem" }}>E-posta</label>
           <input
             id="reg-email"
+            name="email"
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
@@ -78,6 +102,7 @@ export default function RegisterPage() {
           <label htmlFor="reg-password" style={{ display: "block", marginBottom: "0.25rem" }}>Şifre</label>
           <input
             id="reg-password"
+            name="password"
             type="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
@@ -91,6 +116,7 @@ export default function RegisterPage() {
           <label htmlFor="reg-password2" style={{ display: "block", marginBottom: "0.25rem" }}>Şifre (tekrar)</label>
           <input
             id="reg-password2"
+            name="password2"
             type="password"
             value={password2}
             onChange={(e) => setPassword2(e.target.value)}
@@ -103,17 +129,18 @@ export default function RegisterPage() {
         <button
           type="submit"
           className="buton"
+          disabled={submitting}
           style={{
             padding: "0.75rem",
             backgroundColor: "#4f46e5",
             color: "white",
             border: "none",
             borderRadius: "6px",
-            cursor: "pointer",
+            cursor: submitting ? "not-allowed" : "pointer",
             fontWeight: "bold",
           }}
         >
-          Kayıt ol
+          {submitting ? "Kaydediliyor..." : "Kayıt ol"}
         </button>
 
         <div style={{ marginTop: "0.5rem", fontSize: "0.9rem" }}>

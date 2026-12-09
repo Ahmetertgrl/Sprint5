@@ -1,14 +1,23 @@
 import { useState, type FormEvent } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import axios from "axios";
+import { getErrorMessage } from "../api/client";
+import { useAuth } from "../context/AuthContext";
 
 export default function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [errors, setErrors] = useState<{ email?: string; password?: string }>({});
-  const [sent, setSent] = useState(false);
+  const [apiError, setApiError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
 
-  function handleSubmit(e: FormEvent) {
+  const { login } = useAuth();
+  const navigate = useNavigate();
+
+  async function handleSubmit(e: FormEvent) {
     e.preventDefault();
+    setApiError("");
+
     const found: { email?: string; password?: string } = {};
     if (!email.includes("@")) {
       found.email = "Geçerli bir e-posta girin.";
@@ -17,16 +26,30 @@ export default function LoginPage() {
       found.password = "Şifre en az 6 karakter olmalı.";
     }
     setErrors(found);
-    setSent(Object.keys(found).length === 0);
+    if (Object.keys(found).length > 0) return;
+
+    setSubmitting(true);
+    try {
+      await login(email, password);
+      navigate("/admin");
+    } catch (err) {
+      if (axios.isAxiosError(err) && err.response?.status === 401) {
+        setApiError("E-posta ya da şifre hatalı.");
+      } else {
+        setApiError(getErrorMessage(err));
+      }
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   return (
     <section style={{ maxWidth: "450px" }}>
       <h2 className="bolum-baslik" style={{ marginBottom: "1rem" }}>Giriş Yap</h2>
 
-      {sent && (
-        <p className="mesaj mesaj-basari" style={{ marginBottom: "1rem" }}>
-          Gerçek giriş Sprint 10'da
+      {apiError && (
+        <p className="mesaj mesaj-hata" role="alert" style={{ marginBottom: "1rem" }}>
+          {apiError}
         </p>
       )}
 
@@ -35,6 +58,7 @@ export default function LoginPage() {
           <label htmlFor="login-email" style={{ display: "block", marginBottom: "0.25rem" }}>E-posta</label>
           <input
             id="login-email"
+            name="email"
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
@@ -48,6 +72,7 @@ export default function LoginPage() {
           <label htmlFor="login-password" style={{ display: "block", marginBottom: "0.25rem" }}>Şifre</label>
           <input
             id="login-password"
+            name="password"
             type="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
@@ -60,17 +85,18 @@ export default function LoginPage() {
         <button
           type="submit"
           className="buton"
+          disabled={submitting}
           style={{
             padding: "0.75rem",
             backgroundColor: "#4f46e5",
             color: "white",
             border: "none",
             borderRadius: "6px",
-            cursor: "pointer",
+            cursor: submitting ? "not-allowed" : "pointer",
             fontWeight: "bold",
           }}
         >
-          Giriş yap
+          {submitting ? "Giriş yapılıyor..." : "Giriş yap"}
         </button>
 
         <div style={{ display: "flex", justifyContent: "space-between", marginTop: "0.5rem", fontSize: "0.9rem" }}>

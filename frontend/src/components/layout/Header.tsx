@@ -1,7 +1,6 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { useEvents } from "../../context/EventsContext";
-import { findEventById } from "../../utils/filter-events";
 
 interface HeaderProps {
   title?: string;
@@ -21,10 +20,10 @@ export default function Header(props: HeaderProps) {
     computedText = "Fakültedeki seminer, atölye ve söyleşileri tek yerden takip edin.";
   } else if (pathname === "/events") {
     computedTitle = "Tüm Etkinlikler";
-    computedText = "Ekim ayında kampüste düzenlenen etkinlikler.";
+    computedText = "Kampüste düzenlenen tüm etkinlikler.";
   } else if (pathname.startsWith("/events/")) {
     const eventId = pathname.replace("/events/", "");
-    const event = findEventById(events, eventId);
+    const event = events.find((e) => e._id === eventId);
     computedTitle = event ? event.title : "Etkinlik Detayı";
     computedText = undefined;
   } else if (pathname === "/admin") {
@@ -35,7 +34,7 @@ export default function Header(props: HeaderProps) {
     computedText = "Yeni bir kampüs etkinliği ekleyin.";
   } else if (pathname.startsWith("/admin/") && pathname.endsWith("/edit")) {
     const eventId = pathname.replace("/admin/", "").replace("/edit", "");
-    const event = findEventById(events, eventId);
+    const event = events.find((e) => e._id === eventId);
     computedTitle = "Etkinlik Güncelle";
     computedText = event ? `"${event.title}" etkinliğini güncelleyin.` : undefined;
   } else if (pathname === "/login") {
