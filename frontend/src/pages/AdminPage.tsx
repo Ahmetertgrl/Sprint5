@@ -1,12 +1,29 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { getErrorMessage } from "../api/client";
+import { useAuth } from "../context/AuthContext";
 import { useEvents } from "../context/EventsContext";
 
 export default function AdminPage() {
-  const { events, deleteEvent } = useEvents();
+  const { events, loading, error, refreshEvents, deleteEvent } = useEvents();
+  const { user } = useAuth();
+  const [actionError, setActionError] = useState("");
+  const [deletingId, setDeletingId] = useState<string | null>(null);
 
-  function handleDelete(id: string, title: string) {
-    if (window.confirm(`"${title}" silinsin mi?`)) {
-      deleteEvent(id);
+  useEffect(() => {
+    refreshEvents();
+  }, [refreshEvents]);
+
+  async function handleDelete(id: string, title: string) {
+    if (!window.confirm(`"${title}" silinsin mi?`)) return;
+    setActionError("");
+    setDeletingId(id);
+    try {
+      await deleteEvent(id);
+    } catch (err) {
+      setActionError(getErrorMessage(err));
+    } finally {
+      setDeletingId(null);
     }
   }
 
@@ -32,7 +49,19 @@ export default function AdminPage() {
         </Link>
       </div>
 
-      {events.length === 0 ? (
+      {actionError && (
+        <p className="mesaj mesaj-hata" role="alert" style={{ marginBottom: "1rem" }}>
+          {actionError}
+        </p>
+      )}
+
+      {loading ? (
+        <p>Yükleniyor...</p>
+      ) : error ? (
+        <p className="mesaj mesaj-hata" role="alert">
+          {error}
+        </p>
+      ) : events.length === 0 ? (
         <p style={{ color: "#64748b" }}>Henüz etkinlik yok.</p>
       ) : (
         <table className="tablo">
@@ -45,40 +74,50 @@ export default function AdminPage() {
             </tr>
           </thead>
           <tbody>
-            {events.map((event) => (
-              <tr key={event.id}>
-                <td data-baslik="Etkinlik">{event.title}</td>
-                <td data-baslik="Tarih">{event.date}</td>
-                <td data-baslik="Kategori">{event.category}</td>
-                <td data-baslik="İşlemler" className="islemler">
-                  <Link
-                    to={`/admin/${event.id}/edit`}
-                    className="buton"
-                    style={{
-                      textDecoration: "none",
-                      backgroundColor: "#15803d",
-                      color: "white",
-                      padding: "0.4rem 0.8rem",
-                      borderRadius: "4px",
-                    }}
-                  >
-                    Düzenle
-                  </Link>
-                  <button
-                    type="button"
-                    className="buton buton-sil"
-                    onClick={() => handleDelete(event.id, event.title)}
-                    style={{
-                      cursor: "pointer",
-                      padding: "0.4rem 0.8rem",
-                      borderRadius: "4px",
-                    }}
-                  >
-                    Sil
-                  </button>
-                </td>
-              </tr>
-            ))}
+            {events.map((event) => {
+              const isOwner = Boolean(user && event.owner === user._id);
+              return (
+                <tr key={event._id}>
+                  <td data-baslik="Etkinlik">{event.title}</td>
+                  <td data-baslik="Tarih">{event.date}</td>
+                  <td data-baslik="Kategori">{event.category}</td>
+                  <td data-baslik="İşlemler" className="islemler">
+                    {isOwner ? (
+                      <>
+                        <Link
+                          to={`/admin/${event._id}/edit`}
+                          className="buton"
+                          style={{
+                            textDecoration: "none",
+                            backgroundColor: "#15803d",
+                            color: "white",
+                            padding: "0.4rem 0.8rem",
+                            borderRadius: "4px",
+                          }}
+                        >
+                          Düzenle
+                        </Link>
+                        <button
+                          type="button"
+                          className="buton buton-sil"
+                          disabled={deletingId === event._id}
+                          onClick={() => handleDelete(event._id, event.title)}
+                          style={{
+                            cursor: deletingId === event._id ? "not-allowed" : "pointer",
+                            padding: "0.4rem 0.8rem",
+                            borderRadius: "4px",
+                          }}
+                        >
+                          {deletingId === event._id ? "Siliniyor..." : "Sil"}
+                        </button>
+                      </>
+                    ) : (
+                      <span style={{ color: "#64748b", fontSize: "0.85rem" }}>Başkasına ait</span>
+                    )}
+                  </td>
+                </tr>
+              );
+            })}
           </tbody>
         </table>
       )}

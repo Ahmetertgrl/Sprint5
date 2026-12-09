@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { useAuth } from "../../context/AuthContext";
 import type { CampusEvent } from "../../types/campus-event";
 import { formatDate } from "../../utils/format-date";
 
@@ -7,6 +8,9 @@ interface EventDetailProps {
 }
 
 export default function EventDetail({ event }: EventDetailProps) {
+  const { user } = useAuth();
+  const isOwner = Boolean(user && event.owner === user._id);
+
   return (
     <article style={{ display: "flex", gap: "2rem", flexWrap: "wrap", marginTop: "1rem" }}>
       {event.image && (
@@ -27,13 +31,15 @@ export default function EventDetail({ event }: EventDetailProps) {
           <Link to="/events" className="buton" style={{ textDecoration: "none", display: "inline-block" }}>
             &larr; Listeye dön
           </Link>
-          <Link
-            to={`/admin/${event.id}/edit`}
-            className="buton"
-            style={{ textDecoration: "none", display: "inline-block", backgroundColor: "#15803d", color: "white" }}
-          >
-            Bu etkinliği güncelle
-          </Link>
+          {isOwner && (
+            <Link
+              to={`/admin/${event._id}/edit`}
+              className="buton"
+              style={{ textDecoration: "none", display: "inline-block", backgroundColor: "#15803d", color: "white" }}
+            >
+              Bu etkinliği güncelle
+            </Link>
+          )}
         </div>
       </div>
     </article>

@@ -1,17 +1,50 @@
-import { useState } from "react";
-import { useEvents } from "../context/EventsContext";
-import type { Category } from "../types/campus-event";
-import { searchEvents, filterByCategory } from "../utils/filter-events";
+import { useEffect, useState } from "react";
+import { getErrorMessage } from "../api/client";
+import { getEvents } from "../api/event-service";
+import type { CampusEvent, Category } from "../types/campus-event";
 import EventFilter from "../components/events/EventFilter";
 import EventList from "../components/events/EventList";
 
+const CATEGORIES: Category[] = ["Seminer", "Atölye", "Söyleşi", "Yarışma"];
+
 export default function EventsPage() {
-  const { events } = useEvents();
   const [searchText, setSearchText] = useState("");
   const [category, setCategory] = useState<Category | "">("");
+  const [events, setEvents] = useState<CampusEvent[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
-  const categories = [...new Set(events.map((e) => e.category))];
-  const filtered = filterByCategory(searchEvents(events, searchText), category);
+  useEffect(() => {
+    let cancelled = false;
+    setLoading(true);
+
+    getEvents({
+      search: searchText.trim() || undefined,
+      category: category || undefined,
+    })
+      .then((list) => {
+        if (!cancelled) {
+          setEvents(list);
+          setError("");
+        }
+      })
+      .catch((err) => {
+        if (!cancelled) {
+          setError(getErrorMessage(err));
+        }
+      })
+      .finally(() => {
+        if (!cancelled) {
+          setLoading(false);
+        }
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [searchText, category]);
+
+  const isFiltered = Boolean(searchText.trim() || category);
 
   return (
     <section>
@@ -21,12 +54,28 @@ export default function EventsPage() {
         onSearchChange={setSearchText}
         category={category}
         onCategoryChange={setCategory}
-        categories={categories}
+        categories={CATEGORIES}
       />
-      <p style={{ marginBottom: "1rem", color: "#64748b" }}>
-        {filtered.length > 0 ? `${filtered.length} etkinlik listeleniyor.` : ""}
-      </p>
-      <EventList events={filtered} emptyText="Bulunamadı." />
+
+      {loading ? (
+        <p>Yükleniyor...</p>
+      ) : error ? (
+        <p className="mesaj mesaj-hata" role="alert">
+          {error}
+        </p>
+      ) : (
+        <>
+          {events.length > 0 && (
+            <p style={{ marginBottom: "1rem", color: "#64748b" }}>
+              {events.length} etkinlik listeleniyor.
+            </p>
+          )}
+          <EventList
+            events={events}
+            emptyText={isFiltered ? "Aramanıza uygun etkinlik bulunamadı." : "Henüz etkinlik yok."}
+          />
+        </>
+      )}
     </section>
   );
 }

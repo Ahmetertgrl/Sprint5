@@ -1,4 +1,6 @@
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { getErrorMessage } from "../api/client";
 import { useEvents } from "../context/EventsContext";
 import type { EventFormData } from "../types/campus-event";
 import EventForm from "../components/forms/EventForm";
@@ -16,6 +18,21 @@ export default function AddEventPage() {
 
   const { addEvent } = useEvents();
   const navigate = useNavigate();
+  const [submitting, setSubmitting] = useState(false);
+  const [apiError, setApiError] = useState("");
+
+  async function handleAdd(data: EventFormData) {
+    setApiError("");
+    setSubmitting(true);
+    try {
+      await addEvent(data);
+      navigate("/admin");
+    } catch (err) {
+      setApiError(getErrorMessage(err));
+    } finally {
+      setSubmitting(false);
+    }
+  }
 
   return (
     <section>
@@ -23,10 +40,9 @@ export default function AddEventPage() {
       <EventForm
         initialData={emptyForm}
         submitText="Kaydet"
-        onSubmit={(data) => {
-          addEvent(data);
-          navigate("/admin");
-        }}
+        submitting={submitting}
+        apiError={apiError}
+        onSubmit={handleAdd}
       />
     </section>
   );

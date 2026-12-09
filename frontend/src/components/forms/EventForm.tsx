@@ -5,12 +5,20 @@ import { validateEvent } from "../../utils/validate-event";
 interface EventFormProps {
   initialData: EventFormData;
   submitText: string;
-  onSubmit: (data: EventFormData) => void;
+  submitting?: boolean;
+  apiError?: string;
+  onSubmit: (data: EventFormData) => Promise<void> | void;
 }
 
 const CATEGORIES: Category[] = ["Seminer", "Atölye", "Söyleşi", "Yarışma"];
 
-export default function EventForm({ initialData, submitText, onSubmit }: EventFormProps) {
+export default function EventForm({
+  initialData,
+  submitText,
+  submitting = false,
+  apiError = "",
+  onSubmit,
+}: EventFormProps) {
   const [data, setData] = useState<EventFormData>(initialData);
   const [errors, setErrors] = useState<EventFormErrors>({});
 
@@ -23,17 +31,24 @@ export default function EventForm({ initialData, submitText, onSubmit }: EventFo
     });
   }
 
-  function handleSubmit(e: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (submitting) return;
     const found = validateEvent(data);
     setErrors(found);
     if (Object.keys(found).length === 0) {
-      onSubmit(data);
+      await onSubmit(data);
     }
   }
 
   return (
     <form className="form" noValidate onSubmit={handleSubmit} style={{ display: "grid", gap: "1rem", maxWidth: "600px" }}>
+      {apiError && (
+        <p className="mesaj mesaj-hata" role="alert">
+          {apiError}
+        </p>
+      )}
+
       <div>
         <label htmlFor="title" style={{ display: "block", marginBottom: "0.25rem" }}>Etkinlik Adı</label>
         <input
@@ -143,17 +158,18 @@ export default function EventForm({ initialData, submitText, onSubmit }: EventFo
       <button
         type="submit"
         className="buton"
+        disabled={submitting}
         style={{
           padding: "0.75rem",
           backgroundColor: "#15803d",
           color: "white",
           border: "none",
           borderRadius: "6px",
-          cursor: "pointer",
+          cursor: submitting ? "not-allowed" : "pointer",
           marginTop: "1rem",
         }}
       >
-        {submitText}
+        {submitting ? "Gönderiliyor..." : submitText}
       </button>
     </form>
   );
