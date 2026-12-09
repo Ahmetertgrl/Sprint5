@@ -1,4 +1,4 @@
-import { useState, type ChangeEvent, type FormEvent } from "react";
+import { useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import type { EventFormData, EventFormErrors, Category } from "../../types/campus-event";
 import { validateEvent } from "../../utils/validate-event";
 
@@ -21,6 +21,7 @@ export default function EventForm({
 }: EventFormProps) {
   const [data, setData] = useState<EventFormData>(initialData);
   const [errors, setErrors] = useState<EventFormErrors>({});
+  const lockRef = useRef(false);
 
   function handleChange(
     e: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
@@ -33,11 +34,16 @@ export default function EventForm({
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (submitting) return;
+    if (submitting || lockRef.current) return;
     const found = validateEvent(data);
     setErrors(found);
     if (Object.keys(found).length === 0) {
-      await onSubmit(data);
+      lockRef.current = true;
+      try {
+        await onSubmit(data);
+      } finally {
+        lockRef.current = false;
+      }
     }
   }
 

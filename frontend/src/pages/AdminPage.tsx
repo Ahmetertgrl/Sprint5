@@ -1,18 +1,14 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { getErrorMessage } from "../api/client";
 import { useAuth } from "../context/AuthContext";
 import { useEvents } from "../context/EventsContext";
 
 export default function AdminPage() {
-  const { events, loading, error, refreshEvents, deleteEvent } = useEvents();
+  const { events, loading, error, deleteEvent } = useEvents();
   const { user } = useAuth();
   const [actionError, setActionError] = useState("");
   const [deletingId, setDeletingId] = useState<string | null>(null);
-
-  useEffect(() => {
-    refreshEvents();
-  }, [refreshEvents]);
 
   async function handleDelete(id: string, title: string) {
     if (!window.confirm(`"${title}" silinsin mi?`)) return;
